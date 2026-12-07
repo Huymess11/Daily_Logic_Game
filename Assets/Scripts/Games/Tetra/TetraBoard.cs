@@ -35,6 +35,9 @@ namespace DailyLogic.Games.Tetra
         }
 
         /// <summary>Loại hình của khối đã tô đủ 4 ô trong vùng (null nếu chưa đủ hoặc không phải khối hợp lệ).</summary>
+        /// <summary>Mục tiêu nhỏ: vùng đã tô thành một khối L/I/T/S hợp lệ.</summary>
+        public override int CompletedGoals => Enumerable.Range(0, Level.RegionCount).Count(r => ShapeOf(r) != null);
+
         public TetraShape? ShapeOf(int region)
         {
             var cells = Level.CellsOf(region).Where(i => Cells[i] == TetraCell.Shaded).ToList();

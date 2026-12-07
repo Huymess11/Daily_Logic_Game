@@ -142,6 +142,7 @@ namespace DailyLogic.Games.Recall
         };
 
         public string TutorialMoveHint(int value) => Loc.T("chạm thẻ tô đậm");
+        public bool OwnTileFx => true;
 
         /// <summary>Số màn mỗi bậc theo Journey của trò Mind trong game gốc: 200 × 4.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -199,7 +200,7 @@ namespace DailyLogic.Games.Recall
     /// Bàn Recall: lưới thẻ; lúc đầu lật hết cho xem rồi úp lại (đồng hồ đếm ngược trên dòng dưới).
     /// Dòng dưới cùng là dãy hình cần tìm, hình đã tìm được làm mờ.
     /// </summary>
-    public sealed class RecallBoardView : MonoBehaviour
+    public sealed class RecallBoardView : MonoBehaviour, IPointerClickHandler
     {
         private static readonly ColorRole[] Inks = { ColorRole.SymbolA, ColorRole.SymbolB };
 
@@ -208,9 +209,13 @@ namespace DailyLogic.Games.Recall
         private Image[] _cards;
         private Image[] _faces;
         private Image[] _goal;
+        private Image[] _goalMarks;
         private Text _status;
         private bool _previewing = true;
+        private bool _endPreview;
+        private int _lastFound;
         private readonly HashSet<int> _peeking = new();
+        private readonly HashSet<int> _closing = new(); // thẻ đang lật úp sau lúc cho xem: vẫn hiện hình tới nửa vòng lật
         private IDisposable _themeSubscription;
 
         public void Build(UiFactory ui, RecallBoardModel model)
@@ -218,6 +223,11 @@ namespace DailyLogic.Games.Recall
             _ui = ui;
             _model = model;
             var level = model.Level;
+
+            // Nền trong suốt nhận chạm vào khe giữa các thẻ: lúc cho xem, chạm bất kỳ đâu trên bảng để bắt đầu ngay.
+            var catcher = gameObject.AddComponent<Image>();
+            catcher.color = Color.clear;
+            _lastFound = model.Found;
 
             _cards = new Image[level.Count];
             _faces = new Image[level.Count];
@@ -242,6 +252,7 @@ namespace DailyLogic.Games.Recall
             goalRow.anchorMax = new Vector2(1, 0.2f);
             goalRow.offsetMin = goalRow.offsetMax = Vector2.zero;
             _goal = new Image[level.Goal.Length];
+            _goalMarks = new Image[level.Goal.Length];
             for (var k = 0; k < level.Goal.Length; k++)
             {
                 var slot = UiFactory.Rect("Slot", goalRow);
@@ -249,6 +260,13 @@ namespace DailyLogic.Games.Recall
                 slot.anchorMin = new Vector2(x0, 0);
                 slot.anchorMax = new Vector2(x0 + 0.11f, 1);
                 slot.offsetMin = slot.offsetMax = Vector2.zero;
+                // Khung tô sáng sau hình: chỉ hiện ở ô "cần tìm tiếp theo", nhịp nhẹ để mắt dễ thấy.
+                var mark = UiFactory.Stretch(UiFactory.Rect("NextMark", slot), -4, -4, -4, -4).gameObject.AddComponent<Image>();
+                mark.sprite = _ui.Rounded;
+                mark.type = Image.Type.Sliced;
+                mark.raycastTarget = false;
+                mark.enabled = false;
+                _goalMarks[k] = mark;
                 _goal[k] = Symbol(slot, level.Goal[k], 0.05f);
             }
 
@@ -279,17 +297,75 @@ namespace DailyLogic.Games.Recall
             return image;
         }
 
+        /// <summary>
+        /// Cho xem tới hết giờ, hoặc tới khi người chơi chạm bảng (đã nhớ xong), hoặc khi bàn đã có thẻ được tìm
+        /// không qua chạm (gợi ý áp dụng nước đi / tự giải): lúc đó cho xem tiếp cũng vô nghĩa.
+        /// </summary>
         private IEnumerator Preview(float seconds)
         {
             var end = Time.realtimeSinceStartup + seconds;
-            while (Time.realtimeSinceStartup < end && _model.Found == 0)
+            RenderAll();
+            while (!_endPreview && Time.realtimeSinceStartup < end && _model.Found == 0 && !_model.IsSolved)
             {
-                _status.text = Loc.F("Ghi nhớ các hình: còn {0} giây", Mathf.CeilToInt(end - Time.realtimeSinceStartup));
-                RenderAll();
+                _status.text = Loc.F("Ghi nhớ các hình: còn {0} giây (chạm bảng để bắt đầu)", Mathf.CeilToInt(end - Time.realtimeSinceStartup));
                 yield return null;
             }
             _previewing = false;
+            // Úp thẻ thành làn sóng chéo từ góc trên trái, mỗi thẻ lật nửa vòng; một tiếng "tách" cho cả lượt.
+            if (!_model.IsSolved)
+            {
+                FeedbackService.Current?.Play(FeedbackEvent.Tap);
+                var cols = _model.Level.Columns;
+                for (var i = 0; i < _cards.Length; i++)
+                {
+                    if (_model.StepOf(i) > 0) continue;
+                    _closing.Add(i);
+                    StartCoroutine(FlipDown(i, (i / cols + i % cols) * 0.04f));
+                }
+            }
             RenderAll();
+        }
+
+        /// <summary>Lật úp một thẻ: co ngang về 0 (đổi sang mặt sau ở giữa chừng) rồi bung ra lại.</summary>
+        private IEnumerator FlipDown(int card, float delay)
+        {
+            if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
+            var rt = _cards[card].transform;
+            if (!_closing.Contains(card)) yield break;
+            var turned = false; // đã tự úp (qua nửa vòng)
+            var taken = false;  // thẻ được chạm tìm giữa chừng: hoạt ảnh lật mở lo phần còn lại
+            yield return Tween.Run(0.2f, x =>
+            {
+                if (taken) return;
+                if (!turned && !_closing.Contains(card)) { taken = true; return; }
+                if (x >= 0.5f && !turned)
+                {
+                    turned = true;
+                    _closing.Remove(card);
+                    RenderAll();
+                }
+                rt.localScale = new Vector3(Mathf.Max(0.02f, Mathf.Abs(Mathf.Cos(x * Mathf.PI))), 1f, 1f);
+            }, x => x);
+            if (!taken && _model.StepOf(card) == 0) rt.localScale = Vector3.one;
+        }
+
+        /// <summary>Khung "cần tìm tiếp theo" trong dãy nhịp sáng/tối nhẹ.</summary>
+        private void Update()
+        {
+            if (_goalMarks == null) return;
+            var next = _model.IsSolved ? -1 : _model.Found;
+            var pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 5f);
+            for (var k = 0; k < _goalMarks.Length; k++)
+            {
+                var on = k == next;
+                _goalMarks[k].enabled = on;
+                if (!on) continue;
+                var c = _ui.Theme.Get(ColorRole.Accent);
+                c.a = 0.25f + 0.3f * pulse;
+                _goalMarks[k].color = c;
+                var s = 1f + 0.05f * pulse;
+                _goalMarks[k].rectTransform.localScale = new Vector3(s, s, 1f);
+            }
         }
 
         /// <summary>Trái cây vẽ tay giữ màu ảnh; hình phẳng thì tô theo nhóm.</summary>
@@ -303,7 +379,7 @@ namespace DailyLogic.Games.Recall
             for (var i = 0; i < _cards.Length; i++)
             {
                 var found = _model.StepOf(i) > 0;
-                var open = _previewing || found || _peeking.Contains(i) || _model.IsSolved;
+                var open = _previewing || _closing.Contains(i) || found || _peeking.Contains(i) || _model.IsSolved;
                 // Thẻ úp: mặt sau pha màu nhấn để nổi rõ trên nền bàn; thẻ ngửa trắng.
                 var color = open ? theme.Get(ColorRole.Surface) : Color.Lerp(theme.Get(ColorRole.Surface), theme.Get(ColorRole.Accent), 0.3f);
                 if (tactic != null && tactic.IsTarget(i)) color = theme.Get(ColorRole.Accent);
@@ -324,8 +400,14 @@ namespace DailyLogic.Games.Recall
 
         private void HandleTile(int card)
         {
+            if (card >= 0 && card < _cards.Length) _closing.Remove(card);
             RenderAll();
             if (card >= 0 && card < _cards.Length && _model.StepOf(card) > 0 && isActiveAndEnabled) StartCoroutine(Flip(card));
+            // Ô vừa điền trong dãy cần tìm bật nảy lên (chỉ khi tiến thêm; hoàn tác thì thôi).
+            var found = _model.Found;
+            if (found > _lastFound && found <= _goal.Length && isActiveAndEnabled)
+                StartCoroutine(Tween.Pop(_goal[found - 1].transform.parent, 1.3f, 0.3f));
+            _lastFound = found;
         }
 
         /// <summary>Thẻ lật: co ngang về 0 rồi bung ra kèm nảy lên, tung hạt màu của hình trên thẻ.</summary>
@@ -347,7 +429,13 @@ namespace DailyLogic.Games.Recall
             rt.anchoredPosition = origin;
         }
 
-        private void HandleMissed(int card) => StartCoroutine(Peek(card));
+        private void HandleMissed(int card)
+        {
+            // Lật nhầm thẻ: "bụp" nhẹ + thẻ lắc khi hé ra, để thấy rõ là sai (Ba mạng đã có tiếng sai riêng).
+            if (!_model.StrictMistakes) FeedbackService.Current?.Play(FeedbackEvent.Nope);
+            Wobble.Play(_cards[card].transform, 6f);
+            StartCoroutine(Peek(card));
+        }
 
         private IEnumerator Peek(int card)
         {
@@ -358,9 +446,21 @@ namespace DailyLogic.Games.Recall
             RenderAll();
         }
 
+        /// <summary>Chạm khe giữa các thẻ: lúc đang cho xem thì bắt đầu ngay.</summary>
+        public void OnPointerClick(PointerEventData eventData) => EndPreviewEarly();
+
+        private void EndPreviewEarly()
+        {
+            if (_previewing) _endPreview = true;
+        }
+
         internal void Click(int card)
         {
-            if (_previewing) return;
+            if (_previewing)
+            {
+                EndPreviewEarly(); // chạm thẻ lúc đang xem = "đã nhớ xong", không tính là một lượt chạm
+                return;
+            }
             _model.Tap(card);
             RenderAll();
         }
@@ -369,6 +469,7 @@ namespace DailyLogic.Games.Recall
         {
             _themeSubscription?.Dispose();
             if (_model == null) return;
+            _model.TileChanged -= HandleTile;
             _model.Changed -= RenderAll;
             _model.Missed -= HandleMissed;
             _model.TacticPreviewChanged -= RenderAll;
@@ -378,14 +479,14 @@ namespace DailyLogic.Games.Recall
     public sealed class RecallCardView : MonoBehaviour, IPointerClickHandler
     {
         private RecallBoardView _board;
-        private int _card;
+        internal int Index; // tên "Index" để TutorialHand.IndexCells tìm thấy thẻ
 
         public void Init(RecallBoardView board, int card)
         {
             _board = board;
-            _card = card;
+            Index = card;
         }
 
-        public void OnPointerClick(PointerEventData eventData) => _board.Click(_card);
+        public void OnPointerClick(PointerEventData eventData) => _board.Click(Index);
     }
 }

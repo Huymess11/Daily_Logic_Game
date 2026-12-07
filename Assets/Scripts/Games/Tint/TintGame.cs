@@ -46,7 +46,10 @@ namespace DailyLogic.Games.Tint
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, mảng tô đậm là mảng cần tô, và màu cần chọn được ghi trong lời gợi ý.")),
         };
 
-        public string TutorialMoveHint(int value) => Loc.T("chọn màu ghi trong gợi ý rồi chạm mảng tô đậm");
+        public string TutorialMoveHint(int value) => Loc.T("chạm mảng tô đậm (màu của gợi ý đã được chọn sẵn)");
+
+        /// <summary>Một chạm tô cả mảng (nhiều ô + ô đếm lượt): luôn để người chơi tự chạm.</summary>
+        public int TutorialHandsOnMoves => int.MaxValue;
 
         /// <summary>Số màn mỗi bậc theo Journey của trò Kami trong game gốc: 343 / 400 / 331 / 389.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -158,7 +161,7 @@ namespace DailyLogic.Games.Tint
             _model.Changed += RenderAll;
             _model.Solved += HandleSolved;
             _model.Hinted += HandleHinted;
-            _model.TacticPreviewChanged += RenderAll;
+            _model.TacticPreviewChanged += HandlePreview;
             _themeSubscription = _ui.Theme.IsDark.Subscribe(_ => RenderAll());
         }
 
@@ -216,7 +219,26 @@ namespace DailyLogic.Games.Tint
 
         internal void Click(int index)
         {
-            _model.Fill(index, _color);
+            if (!_model.Fill(index, _color) && !_model.IsSolved && !_model.Frozen)
+            {
+                // Vùng đã đúng màu đang chọn, hoặc hết lượt: báo nhẹ để người chơi biết chạm này không có tác dụng.
+                FeedbackService.Current?.Play(FeedbackEvent.Nope);
+                Wobble.Play(_tiles[index].transform, 5f);
+            }
+            RenderAll();
+        }
+
+        /// <summary>Đang xem gợi ý (cả trong hướng dẫn): chọn sẵn màu của gợi ý, người chơi chỉ cần chạm vùng tô đậm.</summary>
+        private void HandlePreview()
+        {
+            var tactic = _model.PreviewedTactic;
+            if (tactic != null)
+                foreach (var (index, value) in tactic.Moves)
+                    if (index < _tiles.Length && value > 0)
+                    {
+                        _color = value - 1;
+                        break;
+                    }
             RenderAll();
         }
 
@@ -224,6 +246,7 @@ namespace DailyLogic.Games.Tint
         {
             if (index >= _tiles.Length) return;
             _color = _model.ColorAt(index);
+            RenderAll(); // vẽ lại để nút màu đang chọn khớp với màu vừa gợi ý
             _tiles[index].StartCoroutine(Tween.Pop(_tiles[index].transform, 1.08f, 0.2f));
         }
 
@@ -245,7 +268,7 @@ namespace DailyLogic.Games.Tint
             _model.Changed -= RenderAll;
             _model.Solved -= HandleSolved;
             _model.Hinted -= HandleHinted;
-            _model.TacticPreviewChanged -= RenderAll;
+            _model.TacticPreviewChanged -= HandlePreview;
         }
     }
 

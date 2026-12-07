@@ -259,12 +259,13 @@ namespace DailyLogic.Games.Stack
         public IReadOnlyList<(string title, string text)> TutorialIntro { get; } = new[]
         {
             (Loc.T("Chào mừng tới Stack"), Loc.T("Mục tiêu: dọn sạch các ô xếp chồng trên bảng.")),
-            (Loc.T("Khay bảy chỗ"), Loc.T("Ô bạn chạm vào khay ở dưới. Đủ ba ô cùng hình thì biến mất; khay đầy bảy ô là kẹt.")),
+            (Loc.T("Khay bảy chỗ"), Loc.T("Ô bạn chạm bay xuống khay bảy chỗ ở dưới. Đủ ba ô cùng hình thì cả ba biến mất. Khi khay đã có sáu ô, chỉ lấy được ô làm thành bộ ba; lỡ kẹt thì bấm Hoàn tác.")),
             (Loc.T("Ô bị che"), Loc.T("Ô nằm dưới (tối hơn) chưa lấy được, phải lấy các ô đang che nó trước.")),
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, ô tô đậm là ô nên lấy tiếp.")),
         };
 
         public string TutorialMoveHint(int value) => Loc.T("chạm ô tô đậm");
+        public bool OwnTileFx => true;
 
         /// <summary>4 bậc x 300 màn: bàn rộng dần, nhiều lớp và nhiều loại hình hơn.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -343,6 +344,13 @@ namespace DailyLogic.Games.Stack
         private Coroutine _runner;
         private RectTransform _fxRoot;
 
+        // Báo động khay: nền khay ngả đỏ dần khi còn ít chỗ, chớp + dòng nhắc khi chạm mà khay đã đầy.
+        private RectTransform _tray;
+        private Image _trayBack;
+        private Image _trayHint;
+        private float _trayFlash;
+        private Coroutine _trayFlashRunner;
+
         public void Build(UiFactory ui, StackBoardModel model)
         {
             _ui = ui;
@@ -377,10 +385,22 @@ namespace DailyLogic.Games.Stack
                 _faces[t] = Face(rt, level.Kind[t]);
             }
 
+            _trayBack = UiFactory.Rect("TrayBack", transform).gameObject.AddComponent<Image>();
+            var back = _trayBack.rectTransform;
+            back.anchorMin = new Vector2(0, 0);
+            back.anchorMax = new Vector2(1, 0.14f);
+            back.offsetMin = new Vector2(-6, -6);
+            back.offsetMax = new Vector2(6, 6);
+            _trayBack.sprite = _ui.Rounded;
+            _trayBack.type = Image.Type.Sliced;
+            _trayBack.raycastTarget = false;
+            _trayBack.color = Color.clear;
+
             var tray = UiFactory.Rect("Tray", transform);
             tray.anchorMin = new Vector2(0, 0);
             tray.anchorMax = new Vector2(1, 0.14f);
             tray.offsetMin = tray.offsetMax = Vector2.zero;
+            _tray = tray;
             UiFactory.Horizontal(tray.gameObject, 8);
             _slots = new Image[StackLevel.TraySize];
             _slotFaces = new Image[StackLevel.TraySize];
@@ -389,6 +409,19 @@ namespace DailyLogic.Games.Stack
                 _slots[k] = _ui.Panel("Slot", tray, ColorRole.SurfaceAlt);
                 _slotFaces[k] = Face((RectTransform)_slots[k].transform, 0);
             }
+
+            // Dòng nhắc "khay đầy" ngay trên khay, chỉ hiện thoáng khi chạm mà khay không còn chỗ.
+            _trayHint = _ui.Panel("TrayHint", transform, ColorRole.Surface);
+            _trayHint.raycastTarget = false;
+            var hint = _trayHint.rectTransform;
+            hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0.14f);
+            hint.pivot = new Vector2(0.5f, 0f);
+            hint.sizeDelta = new Vector2(560, 72);
+            hint.anchoredPosition = new Vector2(0, 14);
+            var hintLabel = _ui.Label("Label", hint, Loc.T("Khay đầy – hãy Hoàn tác"), 34, ColorRole.Error, bold: true);
+            UiFactory.Stretch(hintLabel.rectTransform, 12, 0, 12, 0);
+            _trayHint.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+            _trayHint.gameObject.SetActive(false);
 
             _fxRoot = UiFactory.Stretch(UiFactory.Rect("Flyers", transform));
             _displayTray.AddRange(_model.Tray());
@@ -437,12 +470,19 @@ namespace DailyLogic.Games.Stack
                 if (!open) ink = Color.Lerp(ink, color, 0.68f);
                 _faces[t].color = ink;
             }
+            // Khay 5 ô: ngả đỏ nhẹ (cảnh báo); 6 ô trở lên: đỏ rõ (chỉ còn lấy được ô làm thành bộ ba). Chớp khi chạm lúc đầy.
+            var held = _model.Tray().Count;
+            var danger = held >= StackLevel.TraySize - 1 ? 0.45f : held >= StackLevel.TraySize - 2 ? 0.2f : 0f;
+            danger = Mathf.Max(danger, _trayFlash * 0.75f);
+            var error = theme.Get(ColorRole.Error);
+            _trayBack.color = new Color(error.r, error.g, error.b, danger * 0.8f);
             var tray = _displayTray;
             for (var k = 0; k < _slots.Length; k++)
             {
                 var filled = k < tray.Count && !_hidden.Contains(tray[k]);
                 _slotFaces[k].enabled = filled;
-                _slots[k].color = theme.Get(filled ? ColorRole.Surface : ColorRole.SurfaceAlt);
+                var slotColor = theme.Get(filled ? ColorRole.Surface : ColorRole.SurfaceAlt);
+                _slots[k].color = filled ? slotColor : Color.Lerp(slotColor, error, danger);
                 if (!filled) continue;
                 var kind = _model.Level.Kind[tray[k]];
                 SetFace(_slotFaces[k], kind);
@@ -559,6 +599,7 @@ namespace DailyLogic.Games.Stack
         /// <summary>Đủ 3 ô giống nhau: cả ba bật lên thành hình quạt, nhún nhảy, xoay tít rồi hút vào nhau và nổ thành hạt.</summary>
         private IEnumerator Merge(List<int> tiles, float speed)
         {
+            if (!_model.IsSolved) FeedbackService.Current?.Play(FeedbackEvent.Goal); // đủ bộ ba: chuông "ting"
             yield return new WaitForSecondsRealtime(0.06f * speed);
             var flyers = new List<RectTransform>();
             var starts = new List<Vector2>();
@@ -623,7 +664,38 @@ namespace DailyLogic.Games.Stack
             for (var k = 0; k < _displayTray.Count; k++) Punch.Play(_slots[k].transform, 0.12f, 0.25f, k * 0.03f);
         }
 
-        private void HandleBumped(int tile) => StartCoroutine(Shake(_rects[tile]));
+        private void HandleBumped(int tile)
+        {
+            // Ô bị che hoặc khay sắp đầy: "bụp" nhẹ để người chơi biết chạm này không được (Stack không có Ba mạng).
+            FeedbackService.Current?.Play(FeedbackEvent.Nope);
+            StartCoroutine(Shake(_rects[tile]));
+            // Ô không bị che mà vẫn không lấy được: khay đã đầy. Chớp đỏ khay, lắc khay và nhắc hoàn tác.
+            if (!_model.IsOpen(tile) || !isActiveAndEnabled) return;
+            if (_trayFlashRunner != null) StopCoroutine(_trayFlashRunner);
+            _trayFlashRunner = StartCoroutine(FlashTrayFull());
+        }
+
+        private IEnumerator FlashTrayFull()
+        {
+            _trayHint.gameObject.SetActive(true);
+            _trayHint.transform.SetAsLastSibling();
+            var group = _trayHint.GetComponent<CanvasGroup>();
+            group.alpha = 1f;
+            StartCoroutine(Tween.Pop(_trayHint.transform, 1.12f, 0.25f));
+            yield return Tween.Run(0.45f, x =>
+            {
+                _trayFlash = Mathf.Abs(Mathf.Sin(x * Mathf.PI * 2f)); // hai nhịp chớp
+                _tray.anchoredPosition = new Vector2(Mathf.Sin(x * Mathf.PI * 6f) * 10f * (1f - x), 0f);
+                RenderAll();
+            }, x => x);
+            _trayFlash = 0f;
+            _tray.anchoredPosition = Vector2.zero;
+            RenderAll();
+            yield return new WaitForSecondsRealtime(1.1f);
+            yield return Tween.Run(0.3f, x => group.alpha = 1f - x, x => x);
+            _trayHint.gameObject.SetActive(false);
+            _trayFlashRunner = null;
+        }
 
         private static IEnumerator Shake(RectTransform rt)
         {
@@ -651,14 +723,14 @@ namespace DailyLogic.Games.Stack
     public sealed class StackTileView : MonoBehaviour, IPointerClickHandler
     {
         private StackBoardView _board;
-        private int _tile;
+        internal int Index; // tên "Index" để TutorialHand.IndexCells tìm thấy ô
 
         public void Init(StackBoardView board, int tile)
         {
             _board = board;
-            _tile = tile;
+            Index = tile;
         }
 
-        public void OnPointerClick(PointerEventData eventData) => _board.Click(_tile);
+        public void OnPointerClick(PointerEventData eventData) => _board.Click(Index);
     }
 }

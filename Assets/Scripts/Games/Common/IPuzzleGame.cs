@@ -50,6 +50,24 @@ namespace DailyLogic.Games
         /// <summary>Hướng dẫn bằng thao tác kéo (bàn tay trượt qua các ô) thay vì chạm từng ô.</summary>
         bool TutorialDrag => false;
 
+        /// <summary>
+        /// Trò tự có hiệu ứng cho từng nước (thẻ lật, ô bay xuống khay, mũi tên trượt ra): GameWindow không nảy ô
+        /// và bắn hạt chung nữa, để hai hiệu ứng không chồng lên nhau.
+        /// </summary>
+        bool OwnTileFx => false;
+
+        /// <summary>
+        /// Bước hướng dẫn có tối đa bao nhiêu nước thì để người chơi tự làm (nhiều hơn thì có nút Áp dụng).
+        /// Trò mà một thao tác đổi nhiều ô cùng lúc (chọn bộ ba, tô một vùng, kéo một nét) nên để số lớn hơn.
+        /// </summary>
+        int TutorialHandsOnMoves => TutorialCoach.AutoApplyThreshold;
+
+        /// <summary>
+        /// Ô bàn tay hướng dẫn chỉ vào trong một bước; null = mặc định (các ô của bước chưa đúng giá trị).
+        /// Dùng khi giá trị cuối của ô trùng giá trị đầu (Trio: thẻ được chọn rồi bỏ chọn khi thành bộ ba).
+        /// </summary>
+        IReadOnlyList<int> TutorialPointerTargets(IPuzzleBoard board, TacticHint tactic) => null;
+
         /// <summary>Kéo từ góc này sang góc kia (Rects): bàn tay chỉ trượt giữa ô đầu và ô cuối thay vì qua mọi ô.</summary>
         bool TutorialDragCorners => false;
 

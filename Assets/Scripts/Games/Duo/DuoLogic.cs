@@ -235,6 +235,37 @@ namespace DailyLogic.Games.Duo
         public DuoLevel Level { get; }
         public int Size => Level.Size;
 
+        /// <summary>Mục tiêu nhỏ: hàng / cột đã điền kín, đủ nửa Chấm nửa Vòng và không có ba ô liền giống nhau.</summary>
+        public override int CompletedGoals
+        {
+            get
+            {
+                var count = 0;
+                for (var line = 0; line < Size; line++)
+                {
+                    if (LineValid(line, true)) count++;
+                    if (LineValid(line, false)) count++;
+                }
+                return count;
+            }
+        }
+
+        private bool LineValid(int line, bool row)
+        {
+            int dots = 0, run = 0;
+            var previous = DuoMark.Empty;
+            for (var k = 0; k < Size; k++)
+            {
+                var mark = Cells[row ? line * Size + k : k * Size + line];
+                if (mark == DuoMark.Empty) return false;
+                if (mark == DuoMark.Dot) dots++;
+                run = mark == previous ? run + 1 : 1;
+                if (run >= 3) return false;
+                previous = mark;
+            }
+            return dots * 2 == Size;
+        }
+
         /// <summary>Tắt để chơi khó hơn: lỗi chỉ hiện khi đã điền kín bàn.</summary>
         public bool ShowErrors
         {
@@ -259,17 +290,25 @@ namespace DailyLogic.Games.Duo
 
         public override bool IsEditable(int index) => !Level.Givens[index];
 
+        public static DuoMark Next(DuoMark mark) => mark switch
+        {
+            DuoMark.Empty => DuoMark.Dot,
+            DuoMark.Dot => DuoMark.Ring,
+            _ => DuoMark.Empty,
+        };
+
         public void Tap(int index)
         {
             if (IsSolved || !IsEditable(index)) return;
             BeginAction();
-            Set(index, Cells[index] switch
-            {
-                DuoMark.Empty => DuoMark.Dot,
-                DuoMark.Dot => DuoMark.Ring,
-                _ => DuoMark.Empty,
-            });
+            Set(index, Next(Cells[index]));
             EndAction();
+        }
+
+        /// <summary>Kéo: đổi ô không phải đề cho sẵn đang ở trạng thái <paramref name="from"/> thành <paramref name="to"/>. Gọi giữa BeginAction/EndAction.</summary>
+        public void Paint(int index, DuoMark from, DuoMark to)
+        {
+            if (IsEditable(index) && Cells[index] == from) Set(index, to);
         }
 
         protected override bool[] FindConflicts()

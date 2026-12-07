@@ -28,7 +28,7 @@ namespace DailyLogic.Games.Duo
             Loc.T("Mẹo: hai ô giống nhau đứng cạnh nhau thì hai ô kẹp hai đầu phải là loại kia. ") +
             Loc.T("Khi một hàng đã đủ một nửa là Chấm, các ô còn lại đều là Vòng.");
 
-        public string ControlsHint => Loc.T("Chạm: Chấm → Vòng → trống. Ô in đậm là đề cho sẵn.");
+        public string ControlsHint => Loc.T("Chạm: Chấm → Vòng → trống. Giữ và kéo để điền nhiều ô. Ô in đậm là đề cho sẵn.");
 
         /// <summary>Đầu tuần lưới 6×6, cuối tuần (thứ 6 đến chủ nhật) lưới 8×8.</summary>
         public int SizeFor(DateId date) => date.DayOfWeek is DayOfWeek.Friday or DayOfWeek.Saturday or DayOfWeek.Sunday ? 8 : 6;
@@ -100,6 +100,12 @@ namespace DailyLogic.Games.Duo
         private DuoTileView[] _tiles;
         private IDisposable _themeSubscription;
 
+        private bool _pressed;
+        private bool _dragging;
+        private int _start;
+        private DuoMark _from;
+        private DuoMark _to;
+
         public void Build(UiFactory ui, DuoBoardModel model)
         {
             _ui = ui;
@@ -129,7 +135,7 @@ namespace DailyLogic.Games.Duo
                 tile.Symbol.raycastTarget = false;
 
                 tile.Index = i;
-                tile.Model = model;
+                tile.Board = this;
                 _tiles[i] = tile;
             }
 
@@ -204,6 +210,39 @@ namespace DailyLogic.Games.Duo
             yield break;
         }
 
+        // Nhấn một ô: tính giá trị kế tiếp như khi chạm. Kéo qua ô khác: điền cùng giá trị đó vào mọi ô
+        // sửa được đang cùng trạng thái với ô bắt đầu. Cả nét kéo là một bước hoàn tác.
+        internal void PointerDown(int index)
+        {
+            if (_model.IsSolved || !_model.IsEditable(index)) return;
+            _pressed = true;
+            _dragging = false;
+            _start = index;
+            _from = _model.States[index];
+            _to = DuoBoardModel.Next(_from);
+        }
+
+        internal void PointerEnter(int index)
+        {
+            if (!_pressed || (index == _start && !_dragging)) return;
+            if (!_dragging)
+            {
+                _dragging = true;
+                _model.BeginAction();
+                _model.Paint(_start, _from, _to);
+            }
+            _model.Paint(index, _from, _to);
+        }
+
+        internal void PointerUp()
+        {
+            if (!_pressed) return;
+            _pressed = false;
+            if (_dragging) _model.EndAction();
+            else _model.Tap(_start);
+            _dragging = false;
+        }
+
         private void OnDestroy()
         {
             _themeSubscription?.Dispose();
@@ -216,13 +255,15 @@ namespace DailyLogic.Games.Duo
         }
     }
 
-    public sealed class DuoTileView : MonoBehaviour, IPointerClickHandler
+    public sealed class DuoTileView : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerUpHandler
     {
         internal int Index;
-        internal DuoBoardModel Model;
+        internal DuoBoardView Board;
         internal Image Background;
         internal Image Symbol;
 
-        public void OnPointerClick(PointerEventData eventData) => Model.Tap(Index);
+        public void OnPointerDown(PointerEventData eventData) => Board.PointerDown(Index);
+        public void OnPointerEnter(PointerEventData eventData) => Board.PointerEnter(Index);
+        public void OnPointerUp(PointerEventData eventData) => Board.PointerUp();
     }
 }

@@ -27,7 +27,7 @@ namespace DailyLogic.Games.Pixel
             Loc.T("3. \"0\" nghĩa là cả hàng/cột trống.\n\n") +
             Loc.T("Mẹo: bắt đầu từ hàng có số lớn. Ví dụ hàng 6 ô có gợi ý 4: dù đặt khối ở đâu, 2 ô giữa luôn được tô.");
 
-        public string ControlsHint => Loc.T("Chạm: tô → X → trống. Giữ và kéo để tô nhiều ô.");
+        public string ControlsHint => Loc.T("Chạm: tô → X → trống. Giữ và kéo theo hàng hoặc cột để tô nhiều ô. Bật nút \"Đánh X\" để chạm/kéo trên ô trống thành X.");
 
         public int SizeFor(DateId date) => date.DayOfWeek is DayOfWeek.Friday or DayOfWeek.Saturday or DayOfWeek.Sunday ? 10 : 8;
 
@@ -106,6 +106,13 @@ namespace DailyLogic.Games.Pixel
         private int _start;
         private PixelCell _from;
         private PixelCell _to;
+        /// <summary>Hướng khóa của nét kéo: 0 = chưa khóa, 1 = theo hàng, 2 = theo cột.</summary>
+        private int _axis;
+
+        /// <summary>Chế độ "Đánh X": chạm/kéo bắt đầu từ ô trống sẽ đánh X thay vì tô.</summary>
+        private bool _crossMode;
+        private Image _modeBackground;
+        private Text _modeLabel;
 
         public void Build(UiFactory ui, PixelBoardModel model)
         {
@@ -177,12 +184,40 @@ namespace DailyLogic.Games.Pixel
                 _colClues[k] = col;
             }
 
+            // Nút chế độ Tô / Đánh X nằm ở góc trống phía trên số gợi ý hàng, bên trái số gợi ý cột.
+            var mode = _ui.Button("PixelMode", transform, "", ToggleMode, ColorRole.SurfaceAlt, ColorRole.TextPrimary, 34);
+            var modeRect = (RectTransform)mode.transform;
+            modeRect.anchorMin = new Vector2(left, gridMaxY);
+            modeRect.anchorMax = new Vector2(gridMinX, Math.Min(1f, gridMaxY + colUnits * unit));
+            modeRect.offsetMin = new Vector2(4, 8);
+            modeRect.offsetMax = new Vector2(-10, -4);
+            _modeBackground = mode.GetComponent<Image>();
+            _modeLabel = mode.GetComponentInChildren<Text>();
+            _modeLabel.resizeTextForBestFit = true;
+            _modeLabel.resizeTextMinSize = 12;
+            _modeLabel.resizeTextMaxSize = 34;
+            UiFactory.Stretch(_modeLabel.rectTransform, 6, 0, 6, 0);
+            RenderMode();
+
             _model.TileChanged += HandleTileChanged;
             _model.Changed += RenderAll;
             _model.Solved += HandleSolved;
             _model.Hinted += HandleHinted;
             _model.TacticPreviewChanged += RenderAll;
             _themeSubscription = _ui.Theme.IsDark.Subscribe(_ => RenderAll());
+        }
+
+        private void ToggleMode()
+        {
+            _crossMode = !_crossMode;
+            RenderMode();
+        }
+
+        private void RenderMode()
+        {
+            _modeLabel.text = _crossMode ? Loc.T("Đánh X") : Loc.T("Tô");
+            _ui.SetRole(_modeBackground, _crossMode ? ColorRole.Accent : ColorRole.SurfaceAlt);
+            _ui.SetRole(_modeLabel, _crossMode ? ColorRole.AccentText : ColorRole.TextPrimary);
         }
 
         private Text ClueLabel(string name, string text, TextAnchor anchor)
@@ -277,20 +312,31 @@ namespace DailyLogic.Games.Pixel
             _pressed = true;
             _dragging = false;
             _start = index;
+            _axis = 0;
             _from = _model.States[index];
-            _to = PixelBoardModel.Next(_from);
+            // Chế độ Đánh X: bắt đầu từ ô trống thì đánh X; các trường hợp khác giữ vòng Tô → X → trống.
+            _to = _crossMode && _from == PixelCell.Empty ? PixelCell.Cross : PixelBoardModel.Next(_from);
         }
 
         internal void PointerEnter(int index)
         {
             if (!_pressed || (index == _start && !_dragging)) return;
+            var n = _model.Size;
+            int startRow = _start / n, startCol = _start % n, row = index / n, col = index % n;
             if (!_dragging)
             {
                 _dragging = true;
+                // Ô thứ hai quyết định nét kéo đi theo hàng hay theo cột (đi chéo thì lấy hướng lệch nhiều hơn).
+                _axis = Math.Abs(col - startCol) >= Math.Abs(row - startRow) ? 1 : 2;
                 _model.BeginAction();
                 _model.Paint(_start, _from, _to);
             }
-            _model.Paint(index, _from, _to);
+            // Chiếu vị trí ngón tay lên hàng/cột đã khóa và tô liền mạch từ ô đầu tới đó (không sót ô khi kéo nhanh).
+            var target = _axis == 1 ? col : row;
+            var origin = _axis == 1 ? startCol : startRow;
+            var step = Math.Sign(target - origin);
+            for (var k = origin; k != target + step && step != 0; k += step)
+                _model.Paint(_axis == 1 ? startRow * n + k : k * n + startCol, _from, _to);
         }
 
         internal void PointerUp()
@@ -298,7 +344,13 @@ namespace DailyLogic.Games.Pixel
             if (!_pressed) return;
             _pressed = false;
             if (_dragging) _model.EndAction();
-            else _model.Tap(_start);
+            else if (_to == PixelBoardModel.Next(_from)) _model.Tap(_start);
+            else if (!_model.IsSolved)
+            {
+                _model.BeginAction();
+                _model.Paint(_start, _from, _to);
+                _model.EndAction();
+            }
             _dragging = false;
         }
 

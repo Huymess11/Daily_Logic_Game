@@ -13,6 +13,12 @@ namespace DailyLogic.Core
         Mistake,
         Win,
         Lose,
+
+        /// <summary>Xong một mục tiêu nhỏ (bộ ba, hàng, vùng, đảo đủ cầu...): tiếng chuông sáng, ngắn.</summary>
+        Goal,
+
+        /// <summary>Chạm bị chặn / chọn sai nhẹ (không mất mạng): tiếng "bụp" trầm, nhẹ, để người chơi biết là chưa được.</summary>
+        Nope,
     }
 
     /// <summary>
@@ -24,21 +30,22 @@ namespace DailyLogic.Core
         public const int SampleRate = 44100;
 
         private readonly SettingsService _settings;
-        private readonly Dictionary<FeedbackEvent, AudioClip> _clips = new();
+        private readonly Dictionary<(FeedbackEvent, int), AudioClip> _clips = new();
         private AudioSource _source;
 
         public AudioService(SettingsService settings) => _settings = settings;
 
-        public void Play(FeedbackEvent sound)
+        /// <param name="step">Nâng cao độ thêm <paramref name="step"/> nửa cung (chuỗi nước đi liên tiếp nghe "lên dần").</param>
+        public void Play(FeedbackEvent sound, int step = 0)
         {
             if (!_settings.SoundEnabled.Value) return;
             EnsureSource();
-            if (!_clips.TryGetValue(sound, out var clip))
+            if (!_clips.TryGetValue((sound, step), out var clip))
             {
-                var samples = Synthesize(sound);
-                clip = AudioClip.Create(sound.ToString(), samples.Length, 1, SampleRate, false);
+                var samples = Synthesize(sound, step);
+                clip = AudioClip.Create($"{sound}_{step}", samples.Length, 1, SampleRate, false);
                 clip.SetData(samples, 0);
-                _clips[sound] = clip;
+                _clips[(sound, step)] = clip;
             }
             _source.PlayOneShot(clip, sound == FeedbackEvent.Button ? 0.5f : 0.8f);
         }
@@ -55,10 +62,22 @@ namespace DailyLogic.Core
         }
 
         /// <summary>Tạo dữ liệu mẫu cho từng âm. Public để test kiểm tra độ dài và biên độ.</summary>
-        public static float[] Synthesize(FeedbackEvent sound) => sound switch
+        public static float[] Synthesize(FeedbackEvent sound) => Synthesize(sound, 0);
+
+        /// <summary>Như trên nhưng cao hơn <paramref name="step"/> nửa cung (chỉ Tap và Goal đổi cao độ).</summary>
+        public static float[] Synthesize(FeedbackEvent sound, int step)
         {
+            var k = Mathf.Pow(2f, step / 12f);
+            return sound switch
+            {
             FeedbackEvent.Button => Tone(0.025f, 520, 520, 0.18f, Sine),
-            FeedbackEvent.Tap => Tone(0.05f, 660, 990, 0.25f, Sine),
+            // Nốt chính + một chút bồi âm quãng tám: "tách" trong, đỡ đơn điệu hơn sin trần.
+            FeedbackEvent.Tap => Mix(Tone(0.06f, 660 * k, 990 * k, 0.24f, Sine), Tone(0.05f, 1320 * k, 1980 * k, 0.05f, Sine)),
+            FeedbackEvent.Goal => Mix(
+                Tone(0.16f, 880 * k, 880 * k, 0.18f, Sine),
+                Delay(Tone(0.26f, 1319 * k, 1319 * k, 0.2f, Sine), 0.06f),
+                Delay(Tone(0.22f, 2637 * k, 2637 * k, 0.05f, Sine), 0.06f)),
+            FeedbackEvent.Nope => Tone(0.09f, 240, 170, 0.2f, SoftSquare),
             FeedbackEvent.Hint => Mix(Tone(0.18f, 784, 784, 0.22f, Sine), Delay(Tone(0.2f, 1175, 1175, 0.2f, Sine), 0.07f)),
             FeedbackEvent.Mistake => Tone(0.18f, 180, 140, 0.22f, SoftSquare),
             FeedbackEvent.Win => Mix(
@@ -68,7 +87,8 @@ namespace DailyLogic.Core
                 Delay(Tone(0.45f, 1047, 1047, 0.22f, Sine), 0.27f)),
             FeedbackEvent.Lose => Mix(Tone(0.25f, 392, 370, 0.22f, Sine), Delay(Tone(0.35f, 262, 247, 0.22f, Sine), 0.18f)),
             _ => Array.Empty<float>(),
-        };
+            };
+        }
 
         private static float Sine(float phase) => Mathf.Sin(phase);
 
@@ -118,19 +138,28 @@ namespace DailyLogic.Core
         private readonly AudioService _audio;
         private readonly HapticsService _haptics;
 
+        /// <summary>
+        /// Bản đang chạy, để view bàn chơi của từng trò (dựng bằng code, không qua DI) báo được khoảnh khắc riêng
+        /// như "xong bộ ba" hay "chạm bị chặn". Cùng kiểu với FxLayer.Current.
+        /// </summary>
+        public static FeedbackService Current { get; private set; }
+
         public FeedbackService(AudioService audio, HapticsService haptics)
         {
             _audio = audio;
             _haptics = haptics;
+            Current = this;
         }
 
-        public void Play(FeedbackEvent feedback)
+        public void Play(FeedbackEvent feedback, int step = 0)
         {
-            _audio.Play(feedback);
+            _audio.Play(feedback, step);
             switch (feedback)
             {
-                case FeedbackEvent.Tap: _haptics.Play(HapticStyle.Light); break;
-                case FeedbackEvent.Hint: _haptics.Play(HapticStyle.Medium); break;
+                case FeedbackEvent.Tap:
+                case FeedbackEvent.Nope: _haptics.Play(HapticStyle.Light); break;
+                case FeedbackEvent.Hint:
+                case FeedbackEvent.Goal: _haptics.Play(HapticStyle.Medium); break;
                 case FeedbackEvent.Win: _haptics.Play(HapticStyle.Success); break;
                 case FeedbackEvent.Mistake:
                 case FeedbackEvent.Lose: _haptics.Play(HapticStyle.Error); break;

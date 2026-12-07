@@ -29,7 +29,7 @@ namespace DailyLogic.Games.Sudoku
             Loc.T("3. Mỗi khối 3×3 viền đậm có đủ các số từ 1 tới 9, không lặp lại.\n\n") +
             Loc.T("Mẹo: tìm ô mà hàng, cột và khối của nó đã có tám số khác nhau.");
 
-        public string ControlsHint => Loc.T("Chạm một ô rồi chạm số ở dưới để điền. Chạm lại số đó hoặc nút X để xóa.");
+        public string ControlsHint => Loc.T("Chạm một ô rồi chạm số ở dưới để điền. Chạm lại số đó hoặc nút Xóa để xóa. Bật Ghi chú để ghi số nháp nhỏ vào ô.");
 
         public int SizeFor(DateId date) => SudokuLevel.Size;
 
@@ -37,7 +37,7 @@ namespace DailyLogic.Games.Sudoku
         {
             (Loc.T("Chào mừng tới Sudoku"), Loc.T("Mục tiêu: điền số 1 tới 9 vào các ô trống.")),
             (Loc.T("Luật"), Loc.T("Mỗi hàng, mỗi cột và mỗi khối 3×3 viền đậm phải có đủ chín số, không số nào lặp lại.")),
-            (Loc.T("Cách thao tác"), Loc.T("Chạm một ô trống để chọn, rồi chạm số ở hàng phím bên dưới. Chạm lại số đó hoặc nút X để xóa.")),
+            (Loc.T("Cách thao tác"), Loc.T("Chạm một ô trống để chọn, rồi chạm số ở hàng phím bên dưới. Chạm lại số đó hoặc nút Xóa để xóa. Bật Ghi chú để ghi các số có thể vào ô (số nhỏ), điền số thật thì ghi chú tự dọn.")),
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, ô tô đậm là ô bạn cần điền.")),
         };
 
@@ -90,8 +90,9 @@ namespace DailyLogic.Games.Sudoku
     }
 
     /// <summary>
-    /// Bàn Sudoku: lưới 9×9 ở trên (viền đậm mỗi khối 3×3), hàng phím 1-9 và X ở dưới cùng vùng vuông.
-    /// Ô chọn tô màu nhấn; các ô cùng số với ô chọn tô nhạt để dễ dò.
+    /// Bàn Sudoku: lưới 9×9 ở trên (viền đậm mỗi khối 3×3), hàng phím 1-9, nút Ghi chú và X ở dưới cùng vùng vuông.
+    /// Ô chọn tô màu nhấn; các ô cùng số với ô chọn tô nhạt để dễ dò. Ghi chú (số nháp) chỉ là trạng thái của view:
+    /// không lưu, không hoàn tác.
     /// </summary>
     public sealed class SudokuBoardView : MonoBehaviour
     {
@@ -101,14 +102,24 @@ namespace DailyLogic.Games.Sudoku
         private IDisposable _themeSubscription;
         private int _selected = -1;
 
+        /// <summary>Ghi chú mỗi ô: bit d bật = có số nháp d (1..9).</summary>
+        private readonly int[] _notes = new int[81];
+        private bool _notesMode;
+        private Image _notesButton;
+        private Text _notesLabel;
+        private readonly CanvasGroup[] _digitGroups = new CanvasGroup[10];
+        private readonly Text[] _digitCounts = new Text[10];
+
         public void Build(UiFactory ui, SudokuBoardModel model)
         {
             _ui = ui;
             _model = model;
 
+            // Vùng vuông: lưới chiếm 82% chiều cao phía trên (rộng cũng 82% để giữ vuông, căn giữa),
+            // hàng phím chiếm 15.5% phía dưới, chừa khe nhỏ ở giữa.
             var grid = UiFactory.Rect("Grid", transform);
-            grid.anchorMin = new Vector2(0.07f, 0.14f);
-            grid.anchorMax = new Vector2(0.93f, 1f);
+            grid.anchorMin = new Vector2(0.09f, 0.18f);
+            grid.anchorMax = new Vector2(0.91f, 1f);
             grid.offsetMin = grid.offsetMax = Vector2.zero;
             var lines = _ui.Panel("Lines", grid, ColorRole.Border, rounded: false);
             UiFactory.Stretch(lines.rectTransform, -4, -4, -4, -4);
@@ -116,17 +127,34 @@ namespace DailyLogic.Games.Sudoku
             _tiles = new SudokuTileView[81];
             for (var i = 0; i < 81; i++) _tiles[i] = CreateTile(grid, i);
 
+            // Hàng phím số: 9 phím chia đều cả bề ngang, gần vuông cho dễ bấm.
             var pad = UiFactory.Rect("Pad", transform);
-            pad.anchorMin = new Vector2(0, 0);
-            pad.anchorMax = new Vector2(1, 0.11f);
+            pad.anchorMin = new Vector2(0, 0.083f);
+            pad.anchorMax = new Vector2(1, 0.168f);
             pad.offsetMin = pad.offsetMax = Vector2.zero;
-            UiFactory.Horizontal(pad.gameObject, 8);
+            UiFactory.Horizontal(pad.gameObject, 10);
             for (var d = 1; d <= 9; d++)
             {
                 var digit = d;
-                _ui.Button("Digit_" + d, pad, d.ToString(), () => Press(digit), ColorRole.Surface, ColorRole.TextPrimary, 40);
+                var button = _ui.Button("Digit_" + d, pad, d.ToString(), () => Press(digit), ColorRole.Surface, ColorRole.TextPrimary, 44);
+                _digitGroups[d] = button.gameObject.AddComponent<CanvasGroup>();
+                // Số chữ số này còn thiếu: chữ nhỏ ở góc trên phải, nằm gọn trong phím.
+                var count = _ui.Label("Count", button.transform, "", 18, ColorRole.TextSecondary, TextAnchor.UpperRight);
+                UiFactory.Stretch(count.rectTransform, 4, 4, 10, 4);
+                count.raycastTarget = false;
+                _digitCounts[d] = count;
             }
-            _ui.Button("Erase", pad, "X", () => Press(0), ColorRole.SurfaceAlt, ColorRole.TextSecondary, 40);
+
+            // Hàng công cụ riêng bên dưới: Ghi chú và Xóa, nút rộng có chữ đầy đủ.
+            var tools = UiFactory.Rect("Tools", transform);
+            tools.anchorMin = new Vector2(0.16f, 0);
+            tools.anchorMax = new Vector2(0.84f, 0.07f);
+            tools.offsetMin = tools.offsetMax = Vector2.zero;
+            UiFactory.Horizontal(tools.gameObject, 20);
+            var notes = _ui.Button("Notes", tools, Loc.T("Ghi chú"), ToggleNotes, ColorRole.SurfaceAlt, ColorRole.TextSecondary, 32);
+            _notesButton = notes.GetComponent<Image>();
+            _notesLabel = notes.GetComponentInChildren<Text>();
+            _ui.Button("Erase", tools, Loc.T("Xóa"), () => Press(0), ColorRole.SurfaceAlt, ColorRole.TextSecondary, 32);
 
             _model.TileChanged += HandleTileChanged;
             _model.Changed += RenderAll;
@@ -161,10 +189,34 @@ namespace DailyLogic.Games.Sudoku
             return tile;
         }
 
+        /// <summary>Lưới 3×3 số nháp nhỏ trong ô; chỉ dựng khi ô có ghi chú lần đầu.</summary>
+        private Text[] EnsureNoteLabels(SudokuTileView tile)
+        {
+            if (tile.Notes != null) return tile.Notes;
+            var holder = UiFactory.Stretch(UiFactory.Rect("Notes", tile.transform), 3, 3, 3, 3);
+            tile.NotesRoot = holder.gameObject;
+            tile.Notes = new Text[10];
+            for (var d = 1; d <= 9; d++)
+            {
+                int r = (d - 1) / 3, c = (d - 1) % 3;
+                var label = _ui.Label("Note_" + d, holder, "", 22, ColorRole.TextSecondary);
+                var lrt = label.rectTransform;
+                lrt.anchorMin = new Vector2(c / 3f, 1f - (r + 1f) / 3f);
+                lrt.anchorMax = new Vector2((c + 1f) / 3f, 1f - r / 3f);
+                lrt.offsetMin = lrt.offsetMax = Vector2.zero;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 6;
+                label.resizeTextMaxSize = label.fontSize;
+                tile.Notes[d] = label;
+            }
+            return tile.Notes;
+        }
+
         private void RenderAll()
         {
             if (_tiles == null) return;
             for (var i = 0; i < 81; i++) Render(i);
+            RenderPad();
         }
 
         private void Render(int index)
@@ -177,6 +229,15 @@ namespace DailyLogic.Games.Sudoku
             tile.Digit.text = digit == 0 ? "" : digit.ToString();
             _ui.SetRole(tile.Digit, given ? ColorRole.TextPrimary : ColorRole.AccentInk);
 
+            // Ghi chú chỉ hiện ở ô trống.
+            var notes = digit == 0 ? _notes[index] : 0;
+            if (notes != 0 || tile.Notes != null)
+            {
+                var labels = EnsureNoteLabels(tile);
+                tile.NotesRoot.SetActive(notes != 0);
+                for (var d = 1; d <= 9; d++) labels[d].text = (notes & (1 << d)) != 0 ? d.ToString() : "";
+            }
+
             var overlay = Color.clear;
             var selectedDigit = _selected >= 0 ? _model.DigitAt(_selected) : 0;
             if (_selected >= 0 && (index == _selected || (selectedDigit != 0 && digit == selectedDigit)))
@@ -188,23 +249,61 @@ namespace DailyLogic.Games.Sudoku
             tile.Overlay.color = overlay;
         }
 
+        /// <summary>Phím số mờ đi khi đã đủ 9 số trên bàn (vẫn chạm được để xóa); góc phím ghi số còn thiếu.</summary>
+        private void RenderPad()
+        {
+            var counts = new int[10];
+            for (var i = 0; i < 81; i++) counts[_model.DigitAt(i)]++;
+            for (var d = 1; d <= 9; d++)
+            {
+                var left = 9 - counts[d];
+                _digitGroups[d].alpha = left <= 0 ? 0.35f : 1f;
+                _digitCounts[d].text = left > 0 ? left.ToString() : "";
+            }
+            _ui.SetRole(_notesButton, _notesMode ? ColorRole.Accent : ColorRole.SurfaceAlt);
+            _ui.SetRole(_notesLabel, _notesMode ? ColorRole.AccentText : ColorRole.TextSecondary);
+        }
+
         private static Color WithAlpha(Color c, float a) => new(c.r, c.g, c.b, a);
 
         internal void Select(int index)
         {
+            if (index != _selected) FeedbackService.Current?.Play(FeedbackEvent.Button);
             _selected = index;
             RenderAll();
+        }
+
+        private void ToggleNotes()
+        {
+            _notesMode = !_notesMode;
+            RenderPad();
         }
 
         private void Press(int digit)
         {
             if (_selected < 0) return;
-            _model.Place(_selected, digit);
+            var cell = _selected;
+            if (_notesMode && _model.DigitAt(cell) == 0)
+            {
+                // Chế độ ghi chú: bật/tắt số nháp; X xóa hết ghi chú của ô.
+                if (!_model.IsEditable(cell) || _model.IsSolved) return;
+                _notes[cell] = digit == 0 ? 0 : _notes[cell] ^ (1 << digit);
+                if (_notes[cell] != 0) _tiles[cell].StartCoroutine(Tween.Pop(_tiles[cell].transform, 1.06f, 0.12f));
+                Render(cell);
+                return;
+            }
+            _model.Place(cell, digit);
+            // Điền số thật (không bị từ chối): bỏ số đó khỏi ghi chú của các ô cùng hàng / cột / khối.
+            if (digit != 0 && _model.DigitAt(cell) == digit)
+                foreach (var peer in SudokuRules.Peers[cell])
+                    _notes[peer] &= ~(1 << digit);
             RenderAll();
         }
 
         private void HandleTileChanged(int index)
         {
+            // Ô có số (điền, gợi ý hay hoàn tác) thì bỏ ghi chú của ô đó.
+            if (_model.DigitAt(index) != 0) _notes[index] = 0;
             RenderAll();
             if (_model.DigitAt(index) != 0) _tiles[index].StartCoroutine(Tween.Pop(_tiles[index].transform, 1.12f, 0.15f));
         }
@@ -245,6 +344,8 @@ namespace DailyLogic.Games.Sudoku
         internal Image Background;
         internal Image Overlay;
         internal Text Digit;
+        internal GameObject NotesRoot;
+        internal Text[] Notes;
 
         public void OnPointerClick(PointerEventData eventData) => Board.Select(Index);
     }

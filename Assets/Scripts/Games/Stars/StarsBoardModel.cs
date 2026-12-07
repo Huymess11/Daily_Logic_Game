@@ -12,6 +12,30 @@ namespace DailyLogic.Games.Stars
 
         public StarsLevel Level { get; }
         public bool AutoCross { get; set; }
+
+        /// <summary>Mục tiêu nhỏ: hàng / cột / vùng màu đã có đúng một sao và sao đó không phạm luật.</summary>
+        public override int CompletedGoals
+        {
+            get
+            {
+                var n = Level.Size;
+                int[] rows = new int[n], cols = new int[n], regions = new int[n];
+                var bad = Conflicts;
+                for (var i = 0; i < Cells.Length; i++)
+                {
+                    if (Cells[i] != TileState.Star) continue;
+                    // Sao phạm luật làm hỏng cả ba đơn vị chứa nó.
+                    var w = bad != null && bad[i] ? 100 : 1;
+                    rows[Level.Row(i)] += w;
+                    cols[Level.Col(i)] += w;
+                    if (Level.RegionAt(i) < n) regions[Level.RegionAt(i)] += w;
+                }
+                var count = 0;
+                for (var k = 0; k < n; k++)
+                    count += (rows[k] == 1 ? 1 : 0) + (cols[k] == 1 ? 1 : 0) + (regions[k] == 1 ? 1 : 0);
+                return count;
+            }
+        }
         public override IReadOnlyList<BoardOption> Options => _options;
 
         public StarsBoardModel(StarsLevel level) : base(level.Size * level.Size)

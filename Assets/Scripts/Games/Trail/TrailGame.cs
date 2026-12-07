@@ -51,6 +51,9 @@ namespace DailyLogic.Games.Trail
 
         public string TutorialMoveHint(int value) => Loc.T("kéo đường đi tiếp qua ô tô đậm");
 
+        /// <summary>Một nét kéo đi qua tối đa 6 ô (TrailTactics.MaxSteps): để người chơi tự kéo.</summary>
+        public int TutorialHandsOnMoves => 6;
+
         /// <summary>Số màn mỗi bậc theo Journey của trò Zip trong game gốc: 36 / 67 / 354 / 784.</summary>
         /// <summary>Trò kéo thả: bàn tay hướng dẫn trượt từ ô đầu tới ô cuối.</summary>
         public bool TutorialDrag => true;
@@ -196,12 +199,21 @@ namespace DailyLogic.Games.Trail
                 label.resizeTextMaxSize = 44;
             }
 
-            _model.TileChanged += _ => RenderAll();
+            _model.TileChanged += HandleTile;
             _model.Changed += RenderAll;
             _model.Solved += HandleSolved;
             _model.Hinted += HandleHinted;
             _model.TacticPreviewChanged += RenderAll;
             _themeSubscription = _ui.Theme.IsDark.Subscribe(_ => RenderAll());
+        }
+
+        /// <summary>Đường vừa chạm tới một số (trừ số 1 và số cuối, số cuối là thắng): chuông "ting", cao dần theo số.</summary>
+        private void HandleTile(int cell)
+        {
+            RenderAll();
+            var number = _model.Level.Numbers[cell];
+            if (number > 1 && number < _model.Level.Last && _model.OrderAt(cell) > 0 && !_model.IsSolved)
+                FeedbackService.Current?.Play(FeedbackEvent.Goal, Mathf.Min(12, (number - 2) * 2));
         }
 
         // Thanh ngang / dọc nối tâm hai ô kề; hai đầu thanh do khớp tròn ở tâm ô che kín.

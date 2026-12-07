@@ -62,6 +62,15 @@ namespace DailyLogic.Games
 
         event Action<int> MistakeMade;
 
+        /// <summary>Người chơi chạm vào ô bị InputFilter chặn (ví dụ ô ngoài bước hướng dẫn).</summary>
+        event Action<int> InputRejected { add { } remove { } }
+
+        /// <summary>
+        /// Số mục tiêu nhỏ đang hoàn thành (hàng/cột/vùng đủ, đảo đủ cầu, ô có nước...). Tăng lên sau một nước đi
+        /// thì GameWindow phát tiếng "ting" thay cho tiếng chạm. -1 = trò không đếm (tự lo phản hồi riêng).
+        /// </summary>
+        int CompletedGoals => -1;
+
         /// <summary>
         /// Dùng một gợi ý: nếu có ô sai thì xóa ô đó, nếu không thì điền đúng một ô.
         /// Trả về kết quả để UI hiện thông báo và nhấn mạnh ô liên quan.
@@ -132,6 +141,11 @@ namespace DailyLogic.Games
 
         /// <summary>Ở chế độ nghiêm ngặt, người chơi vừa đi sai ô này (nước đi đã bị hủy).</summary>
         public event Action<int> MistakeMade;
+        public event Action<int> InputRejected;
+
+        /// <summary>Xem IPuzzleBoard.CompletedGoals; trò nào đếm được mục tiêu nhỏ thì override.</summary>
+        public virtual int CompletedGoals => -1;
+        private int _rejectedFrame = -1;
 
         /// <summary>Một ô đổi trạng thái (view chạy animation riêng ô đó).</summary>
         public event Action<int> TileChanged;
@@ -326,7 +340,16 @@ namespace DailyLogic.Games
         protected void Set(int index, TState state)
         {
             if (_current == null || IsSolved || Frozen || Comparer.Equals(Cells[index], state)) return;
-            if (InputFilter != null && !_bypassFilter && !InputFilter(index)) return;
+            if (InputFilter != null && !_bypassFilter && !InputFilter(index))
+            {
+                // Một nét kéo có thể chạm nhiều ô bị chặn: chỉ báo một lần mỗi khung hình.
+                if (UnityEngine.Time.frameCount != _rejectedFrame)
+                {
+                    _rejectedFrame = UnityEngine.Time.frameCount;
+                    InputRejected?.Invoke(index);
+                }
+                return;
+            }
             _current.Add((index, Cells[index]));
             Cells[index] = state;
             TileChanged?.Invoke(index);

@@ -25,6 +25,34 @@ namespace DailyLogic.Games.Sudoku
 
         public int DigitAt(int index) => (int)Cells[index];
 
+        /// <summary>Mục tiêu nhỏ: hàng / cột / khối 3×3 đã điền đủ 1-9 không trùng (chỉ theo luật, không lộ đáp án).</summary>
+        public override int CompletedGoals
+        {
+            get
+            {
+                var count = 0;
+                for (var u = 0; u < 9; u++)
+                {
+                    if (UnitComplete(Enumerable.Range(0, 9).Select(k => u * 9 + k))) count++;
+                    if (UnitComplete(Enumerable.Range(0, 9).Select(k => k * 9 + u))) count++;
+                    if (UnitComplete(Enumerable.Range(0, 9).Select(k => (u / 3 * 3 + k / 3) * 9 + u % 3 * 3 + k % 3))) count++;
+                }
+                return count;
+            }
+        }
+
+        private bool UnitComplete(IEnumerable<int> cells)
+        {
+            var seen = 0;
+            foreach (var i in cells)
+            {
+                var d = DigitAt(i);
+                if (d == 0 || (seen & (1 << d)) != 0) return false;
+                seen |= 1 << d;
+            }
+            return true;
+        }
+
         public override bool IsEditable(int index) => Level.Givens[index] == 0;
 
         /// <summary>Điền số vào ô (0 = xóa). Điền lại đúng số đang có thì xóa.</summary>

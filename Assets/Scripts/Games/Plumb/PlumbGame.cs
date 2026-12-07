@@ -28,7 +28,7 @@ namespace DailyLogic.Games.Plumb
             Loc.T("Nước chảy từ ô nguồn ở giữa theo các ống đã nối khớp, nên ống có nước là phần đã liền với nguồn. ") +
             Loc.T("Mẹo: bắt đầu từ mép và góc, nơi nhiều hướng bị loại ngay.");
 
-        public string ControlsHint => Loc.T("Chạm một ô để xoay. Ô có ống màu là đã nối tới nguồn nước.");
+        public string ControlsHint => Loc.T("Chạm một ô để xoay, giữ lâu để khóa hoặc mở khóa ô. Ô có ống màu là đã nối tới nguồn nước.");
 
         /// <summary>Xoay ống bắt buộc đi qua các hướng tạm sai, nên không có thử thách Ba mạng.</summary>
         public bool SupportsStrictMistakes => false;
@@ -48,7 +48,20 @@ namespace DailyLogic.Games.Plumb
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, các ô tô đậm là ô bạn cần xoay cho đúng hướng.")),
         };
 
-        public string TutorialMoveHint(int value) => Loc.T("chạm để xoay cho đúng hướng");
+        /// <summary>
+        /// <paramref name="value"/> là giá trị "đúng hướng và khóa" (4 + số lần xoay từ hướng lúc bắt đầu, xem SolvedValue);
+        /// trong hướng dẫn ô chưa xoay lần nào nên đó cũng là số lần cần chạm.
+        /// </summary>
+        public string TutorialMoveHint(int value)
+        {
+            var taps = value % 4;
+            return taps switch
+            {
+                0 => Loc.T("chạm để xoay cho đúng hướng"), // ô đã bị xoay lệch khỏi hướng ban đầu: không biết còn bao nhiêu lần
+                1 => Loc.T("chạm 1 lần để xoay đúng hướng"),
+                _ => Loc.F("chạm {0} lần để xoay đúng hướng", taps),
+            };
+        }
 
         /// <summary>Số màn mỗi bậc theo Journey của trò Pipes trong game gốc: 300 × 4.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -113,6 +126,14 @@ namespace DailyLogic.Games.Plumb
         private PlumbTileView[] _tiles;
         private IDisposable _themeSubscription;
 
+        /// <summary>
+        /// Khóa do người chơi đặt (giữ lâu một ô). Giữ ở phía view chứ không ghi vào ô của bàn: trạng thái khóa của bàn
+        /// là "chắc chắn đúng" (gợi ý chiến thuật suy luận từ đó, ValueAt coi ô khóa là đã chốt), còn người chơi có thể khóa nhầm hướng.
+        /// Lưu kèm hướng ống lúc khóa: nếu ô bị đổi hướng từ bên ngoài (undo, xóa hết, gợi ý) thì khóa tự bỏ.
+        /// </summary>
+        private bool[] _playerLocks = Array.Empty<bool>();
+        private int[] _lockedMasks = Array.Empty<int>();
+
         public void Build(UiFactory ui, PlumbBoardModel model)
         {
             _ui = ui;
@@ -128,6 +149,8 @@ namespace DailyLogic.Games.Plumb
             var background = _ui.Panel("Lines", transform, ColorRole.Border, rounded: false);
             UiFactory.Stretch(background.rectTransform, -4, -4, -4, -4);
 
+            _playerLocks = new bool[n * n];
+            _lockedMasks = new int[n * n];
             _tiles = new PlumbTileView[n * n];
             for (var i = 0; i < _tiles.Length; i++) _tiles[i] = CreateTile(i, n);
 
@@ -153,6 +176,17 @@ namespace DailyLogic.Games.Plumb
             if (_art && _floorArt != null) tile.Background.sprite = _floorArt;
             tile.Overlay = UiFactory.Stretch(UiFactory.Rect("Overlay", rt)).gameObject.AddComponent<Image>();
             tile.Overlay.raycastTarget = false;
+
+            // Dấu khóa của người chơi: chấm tròn ở góc trên bên phải, chỉ hiện khi người chơi khóa ô.
+            var marker = UiFactory.Rect("LockMarker", rt);
+            marker.anchorMin = new Vector2(0.72f, 0.72f);
+            marker.anchorMax = new Vector2(0.94f, 0.94f);
+            marker.offsetMin = marker.offsetMax = Vector2.zero;
+            tile.LockMarker = marker.gameObject.AddComponent<Image>();
+            tile.LockMarker.sprite = _ui.Circle;
+            tile.LockMarker.preserveAspect = true;
+            tile.LockMarker.raycastTarget = false;
+            tile.LockMarker.enabled = false;
 
             // Khung xoay chứa ống vẽ theo hướng lúc bắt đầu; xoay khung = xoay ống.
             tile.Pipe = UiFactory.Stretch(UiFactory.Rect("Pipe", rt));
@@ -272,10 +306,17 @@ namespace DailyLogic.Games.Plumb
         {
             var theme = _ui.Theme;
             var tile = _tiles[index];
+            // Ô bị đổi từ bên ngoài (undo, xóa hết, khôi phục, gợi ý khóa hẳn) thì bỏ khóa của người chơi.
+            if (_playerLocks[index] && (_model.IsLocked(index) || _model.MaskAt(index) != _lockedMasks[index]))
+                _playerLocks[index] = false;
+            var playerLocked = _playerLocks[index];
+            tile.LockMarker.enabled = playerLocked && !_model.IsSolved;
+            tile.LockMarker.color = theme.Get(ColorRole.Accent);
+            tile.LockMarker.transform.SetAsLastSibling();
             if (_art)
             {
                 // Ảnh đã có màu: ô khóa tối hơn một chút, ống giữ màu đồng; nước hiện khi thông tới nguồn.
-                var locked = _model.IsLocked(index);
+                var locked = _model.IsLocked(index) || playerLocked;
                 var dark = theme.IsDark.Value;
                 tile.Background.color = _floorArt != null
                     ? (dark ? new Color(0.45f, 0.47f, 0.5f) : Color.white) * (locked ? 0.82f : 1f)
@@ -294,7 +335,7 @@ namespace DailyLogic.Games.Plumb
             }
             else
             {
-                tile.Background.color = theme.Get(_model.IsLocked(index) ? ColorRole.SurfaceAlt : ColorRole.Surface);
+                tile.Background.color = theme.Get(_model.IsLocked(index) || playerLocked ? ColorRole.SurfaceAlt : ColorRole.Surface);
                 var pipe = wet || _model.IsSolved ? theme.Get(ColorRole.AccentInk) : theme.Get(ColorRole.TextSecondary);
                 foreach (var part in tile.Parts) part.color = pipe;
             }
@@ -335,7 +376,39 @@ namespace DailyLogic.Games.Plumb
             yield break;
         }
 
-        internal void Click(int index) => _model.Tap(index);
+        internal void Click(int index)
+        {
+            if (_model.IsSolved || _model.Frozen) return;
+            if (_model.IsLocked(index) || _playerLocks[index])
+            {
+                // Ô đã khóa: báo "chưa được" bằng tiếng bụp và lắc nhẹ thay vì im lặng.
+                Refuse(index);
+                return;
+            }
+            _model.Tap(index);
+        }
+
+        /// <summary>Giữ lâu một ô: bật/tắt khóa của người chơi (ô khóa do gợi ý thì khóa vĩnh viễn, không mở được).</summary>
+        internal void LongPress(int index)
+        {
+            if (_model.IsSolved || _model.Frozen) return;
+            if (_model.IsLocked(index))
+            {
+                Refuse(index);
+                return;
+            }
+            _playerLocks[index] = !_playerLocks[index];
+            _lockedMasks[index] = _model.MaskAt(index);
+            FeedbackService.Current?.Play(FeedbackEvent.Tap);
+            _tiles[index].StartCoroutine(Tween.Pop(_tiles[index].transform, 1.08f, 0.2f));
+            RenderAll();
+        }
+
+        private void Refuse(int index)
+        {
+            FeedbackService.Current?.Play(FeedbackEvent.Nope);
+            Wobble.Play(_tiles[index].transform, 6f);
+        }
 
         private void OnDestroy()
         {
@@ -349,8 +422,11 @@ namespace DailyLogic.Games.Plumb
         }
     }
 
-    public sealed class PlumbTileView : MonoBehaviour, IPointerClickHandler
+    public sealed class PlumbTileView : MonoBehaviour, IPointerClickHandler, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
+        /// <summary>Giữ bao lâu (giây) thì tính là giữ lâu để khóa / mở khóa ô.</summary>
+        private const float LongPressSeconds = 0.4f;
+
         internal int Index;
         internal int Turns;
         internal PlumbBoardView Board;
@@ -360,11 +436,49 @@ namespace DailyLogic.Games.Plumb
         internal Image[] Parts;
         internal Image[] Water = Array.Empty<Image>();
         internal bool Wet;
+        internal Image LockMarker;
 
         private Coroutine _rotation;
+        private Coroutine _press;
+        private bool _longPressed;
         private float _angle;
 
-        public void OnPointerClick(PointerEventData eventData) => Board.Click(Index);
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            _longPressed = false;
+            CancelPress();
+            if (isActiveAndEnabled) _press = StartCoroutine(WaitLongPress());
+        }
+
+        public void OnPointerUp(PointerEventData eventData) => CancelPress();
+
+        public void OnPointerExit(PointerEventData eventData) => CancelPress();
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            // Vừa giữ lâu để khóa / mở khóa thì lần nhả tay không tính là chạm xoay.
+            if (_longPressed)
+            {
+                _longPressed = false;
+                return;
+            }
+            Board.Click(Index);
+        }
+
+        private void CancelPress()
+        {
+            if (_press == null) return;
+            StopCoroutine(_press);
+            _press = null;
+        }
+
+        private IEnumerator WaitLongPress()
+        {
+            yield return new WaitForSecondsRealtime(LongPressSeconds);
+            _press = null;
+            _longPressed = true;
+            Board.LongPress(Index);
+        }
 
         /// <summary>Đặt ngay góc theo số lần xoay hiện tại, không có hiệu ứng.</summary>
         internal void Snap()

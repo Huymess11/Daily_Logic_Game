@@ -224,7 +224,9 @@ namespace DailyLogic.Meta.Ui
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.content = content;
             scroll.horizontal = false;
-            scroll.movementType = ScrollRect.MovementType.Elastic;
+            // Clamped: nội dung vừa màn hình thì không kéo/nảy được; chỉ cuộn khi màn hình thấp thật sự thiếu chỗ.
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = false;
             return content;
         }
 

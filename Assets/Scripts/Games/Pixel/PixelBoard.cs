@@ -13,6 +13,10 @@ namespace DailyLogic.Games.Pixel
 
         public PixelBoardModel(PixelLevel level) : base(level.Size * level.Size) => Level = level;
 
+        /// <summary>Mục tiêu nhỏ: hàng / cột đã khớp đúng số gợi ý.</summary>
+        public override int CompletedGoals =>
+            Enumerable.Range(0, Size).Count(k => IsLineComplete(true, k)) + Enumerable.Range(0, Size).Count(k => IsLineComplete(false, k));
+
         public static PixelCell Next(PixelCell cell) => cell switch
         {
             PixelCell.Empty => PixelCell.Fill,

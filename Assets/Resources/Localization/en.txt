@@ -776,3 +776,23 @@ Bàn 5×5, 3 lớp, 7 loại hình|5×5 board, 3 layers, 7 tile kinds
 Bàn 5×6, 3 lớp, 8 loại hình|5×6 board, 3 layers, 8 tile kinds
 Đang chuẩn bị đề hôm nay|Preparing today's puzzles
 Đang xếp bàn chơi|Setting up the board
+chạm mảng tô đậm (màu của gợi ý đã được chọn sẵn)|tap the highlighted patch (the hint's color is already selected)
+Độ đậm|Shade
+Hình có ba độ đậm: đậm (màu đặc), vừa (nhạt đi một nửa) và rất nhạt (gần trong suốt). Đề dễ chỉ dùng hình đậm; từ bậc Vừa trở đi mới có đủ ba độ đậm.|Shapes come in three shades: solid (full color), medium (half as strong) and very pale (almost see-through). Easy puzzles only use solid shapes; from Medium on, all three shades appear.
+Chạm ba thẻ để chọn, chạm lại thẻ đang chọn để bỏ. Đúng bộ ba thì ba thẻ chuyển nền và được đếm ở dưới; sai thì thẻ lắc và được bỏ chọn, không bị phạt. Tìm đủ số bộ ba là thắng.|Tap three cards to select them; tap a selected card again to deselect it. A correct trio changes its card background and is counted below; a wrong one shakes and is deselected, with no penalty. Find every trio to win.
+Ô bạn chạm bay xuống khay bảy chỗ ở dưới. Đủ ba ô cùng hình thì cả ba biến mất. Khi khay đã có sáu ô, chỉ lấy được ô làm thành bộ ba; lỡ kẹt thì bấm Hoàn tác.|Tiles you tap fly into the seven-slot tray below. Three of the same picture vanish together. Once the tray holds six tiles, you can only take a tile that completes a trio; if you get stuck, press Undo.
+Chơi thử có hướng dẫn|Play the guided tutorial
+Chạm: Chấm → Vòng → trống. Giữ và kéo để điền nhiều ô. Ô in đậm là đề cho sẵn.|Tap: Dot → Ring → empty. Hold and drag to fill many cells. Bold cells are givens.
+Chạm: tô → X → trống. Giữ và kéo theo hàng hoặc cột để tô nhiều ô. Bật nút "Đánh X" để chạm/kéo trên ô trống thành X.|Tap: fill → X → empty. Hold and drag along a row or column to fill many cells. Turn on "Mark X" to tap/drag X onto empty cells.
+Đánh X|Mark X
+Tô|Fill
+chạm khoảng giữa tới khi có 2 cầu|tap the gap until there are 2 bridges
+chạm 1 lần để xoay đúng hướng|tap once to turn it the right way
+chạm {0} lần để xoay đúng hướng|tap {0} times to turn it the right way
+Chạm một ô để xoay, giữ lâu để khóa hoặc mở khóa ô. Ô có ống màu là đã nối tới nguồn nước.|Tap a tile to rotate it; hold to lock or unlock it. Colored pipes are connected to the water source.
+Ghi chú|Notes
+Ghi nhớ các hình: còn {0} giây (chạm bảng để bắt đầu)|Memorize the shapes: {0} s left (tap the board to start)
+{0}×{1} = {2}|{0}×{1} = {2}
+Khay đầy – hãy Hoàn tác|Tray full – tap Undo
+Chạm một ô rồi chạm số ở dưới để điền. Chạm lại số đó hoặc nút Xóa để xóa. Bật Ghi chú để ghi số nháp nhỏ vào ô.|Tap a cell, then a number below to fill it. Tap the same number again or Delete to erase. Turn on Notes to pencil in small candidate numbers.
+Chạm một ô trống để chọn, rồi chạm số ở hàng phím bên dưới. Chạm lại số đó hoặc nút Xóa để xóa. Bật Ghi chú để ghi các số có thể vào ô (số nhỏ), điền số thật thì ghi chú tự dọn.|Tap an empty cell to select it, then tap a number on the keypad below. Tap the same number again or Delete to erase. Turn on Notes to pencil in possible numbers (small digits); placing a real number clears the notes it rules out.

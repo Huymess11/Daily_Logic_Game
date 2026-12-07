@@ -142,6 +142,7 @@ namespace DailyLogic.Games.Slide
         };
 
         public string TutorialMoveHint(int value) => Loc.T("chạm vào mũi tên thoáng đường");
+        public bool OwnTileFx => true;
 
         /// <summary>Game gốc chỉ có 1 đề Arrows mỗi ngày.</summary>
         public int DailyPuzzles => 1;
@@ -273,6 +274,10 @@ namespace DailyLogic.Games.Slide
 
             _arrows = new Arrow[level.Count];
             for (var k = 0; k < level.Count; k++) _arrows[k] = BuildArrow(k);
+            // Chỉ số trên bàn là số thứ tự mũi tên, không phải số ô: gắn mốc ở ô đầu mỗi mũi tên để bàn tay hướng dẫn
+            // và hiệu ứng chạm tìm được đúng chỗ (TutorialHand.IndexCells tìm trường "Index").
+            for (var k = 0; k < level.Count; k++)
+                _cells[level.Head(k)].gameObject.AddComponent<SlideArrowAnchor>().Index = k;
 
             _model.TileChanged += HandleChanged;
             _model.Changed += RenderAll;
@@ -541,6 +546,7 @@ namespace DailyLogic.Games.Slide
 
         private void HandleBumped(int k)
         {
+            if (!_model.StrictMistakes) FeedbackService.Current?.Play(FeedbackEvent.Nope); // Ba mạng đã có tiếng sai riêng
             if (_busy.Add(k)) StartCoroutine(Bump(k));
         }
 
@@ -579,6 +585,12 @@ namespace DailyLogic.Games.Slide
             _model.Bumped -= HandleBumped;
             _model.TacticPreviewChanged -= RenderAll;
         }
+    }
+
+    /// <summary>Mốc đánh dấu ô đầu của mũi tên số <see cref="Index"/>.</summary>
+    public sealed class SlideArrowAnchor : MonoBehaviour
+    {
+        public int Index;
     }
 
     public sealed class SlideCellView : MonoBehaviour, IPointerClickHandler

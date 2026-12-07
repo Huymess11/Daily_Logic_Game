@@ -47,7 +47,13 @@ namespace DailyLogic.Games.Isles
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, các đường tô đậm là nơi bạn cần xây cầu.")),
         };
 
-        public string TutorialMoveHint(int value) => value == 2 ? Loc.T("xây 2 cầu (chạm 2 lần)") : Loc.T("xây 1 cầu (chạm 1 lần)");
+        /// <summary>
+        /// Chỉ biết số cầu đích, không biết đường nối đang có mấy cầu, nên nói theo đích:
+        /// gợi ý chỉ đưa ra khi còn thiếu cầu, nên đích 1 thì luôn là chạm 1 lần; đích 2 thì có thể cần 1 hoặc 2 lần.
+        /// </summary>
+        public string TutorialMoveHint(int value) => value == 2
+            ? Loc.T("chạm khoảng giữa tới khi có 2 cầu")
+            : Loc.T("xây 1 cầu (chạm 1 lần)");
 
         /// <summary>Số màn mỗi bậc theo Journey của trò Bridges trong game gốc: 397 / 120 / 138 / 107.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -424,13 +430,18 @@ namespace DailyLogic.Games.Isles
 
         internal void IslandDown(int island) => _dragFrom = island;
 
-        /// <summary>Kéo từ đảo này vào đảo kia: thêm một cầu trên đường nối giữa hai đảo (nếu có).</summary>
+        /// <summary>
+        /// Kéo từ đảo này vào đảo kia: thêm một cầu trên đường nối giữa hai đảo (nếu có). Kéo chỉ thêm, không xóa cầu;
+        /// đã đủ 2 cầu thì báo "chưa được" (muốn bỏ cầu thì chạm vào khoảng giữa hai đảo).
+        /// </summary>
         internal void IslandEnter(int island)
         {
             if (_dragFrom < 0 || island == _dragFrom) return;
             var link = _model.LinkBetween(_dragFrom, island);
             _dragFrom = -1;
-            if (link >= 0) _model.Cycle(link);
+            if (link < 0 || _model.AddBridge(link)) return;
+            FeedbackService.Current?.Play(FeedbackEvent.Nope);
+            Wobble.Play(_islands[island].transform, 6f);
         }
 
         internal void IslandUp() => _dragFrom = -1;

@@ -111,6 +111,13 @@ namespace DailyLogic.Games.Rects
         private int _start;
         private int _current;
 
+        // Nhãn "w×h = n" đi theo hình đang kéo; vệt đỏ chớp khi thả ra mà hình không hợp lệ.
+        private Image _dragTag;
+        private Text _dragLabel;
+        private GridRect _flashRect;
+        private float _flashAlpha;
+        private Coroutine _flash;
+
         public void Build(UiFactory ui, RectsBoardModel model)
         {
             _ui = ui;
@@ -158,6 +165,15 @@ namespace DailyLogic.Games.Rects
                 tile.Clue.resizeTextMinSize = 12;
                 tile.Clue.resizeTextMaxSize = 64;
             }
+
+            // Nhãn kích thước lúc kéo: nằm trên cùng, không nhận chạm để không cắt ngang thao tác kéo.
+            _dragTag = _ui.Panel("DragTag", transform, ColorRole.Surface);
+            _dragTag.raycastTarget = false;
+            _dragTag.rectTransform.sizeDelta = new Vector2(220, 64);
+            _dragLabel = _ui.Label("Label", _dragTag.transform, "", 34, ColorRole.TextPrimary, bold: true);
+            UiFactory.Stretch(_dragLabel.rectTransform, 8, 0, 8, 0);
+            _dragLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _dragTag.gameObject.SetActive(false);
 
             _model.TileChanged += HandleTileChanged;
             _model.Changed += RenderAll;
@@ -240,7 +256,53 @@ namespace DailyLogic.Games.Rects
                 _shown[k] = bounds;
                 if (appeared) Punch.Play(rt, 0.16f, 0.32f); // khối vừa vẽ nảy bật ra
             }
+            UpdateDrag();
             for (var i = 0; i < _tiles.Length; i++) Render(i, solid);
+        }
+
+        private Color _dragColor;
+
+        /// <summary>
+        /// Màu vùng đang kéo và nhãn "w×h = n": xanh khi chứa đúng một số bằng số ô, đỏ khi không có số / nhiều số /
+        /// lệch số ô, màu nhấn khi mới chạm một ô (chưa kéo).
+        /// </summary>
+        private void UpdateDrag()
+        {
+            if (_dragTag == null) return;
+            if (!_pressed)
+            {
+                _dragTag.gameObject.SetActive(false);
+                return;
+            }
+            var n = _model.Size;
+            var theme = _ui.Theme;
+            var rect = GridRect.Between(_start, _current, n);
+            var clues = 0;
+            var value = 0;
+            foreach (var cell in rect.Cells(n))
+            {
+                var k = _model.Level.ClueAt(cell);
+                if (k < 0) continue;
+                clues++;
+                value = _model.Level.ClueValues[k];
+            }
+            var role = _start == _current ? ColorRole.Accent
+                : clues == 1 && value == rect.Area ? ColorRole.Success
+                : ColorRole.Error;
+            _dragColor = WithAlpha(theme.Get(role), role == ColorRole.Accent ? 0.45f : 0.5f);
+
+            _dragLabel.text = Loc.F("{0}×{1} = {2}", rect.Width, rect.Height, rect.Area);
+            _dragLabel.color = role == ColorRole.Accent ? theme.Get(ColorRole.TextPrimary) : theme.Get(role);
+            // Đặt nhãn ngay trên mép trên của hình (hình chạm mép trên bàn thì đặt dưới mép dưới).
+            var trt = _dragTag.rectTransform;
+            var cx = Mathf.Clamp((rect.Col + rect.Width / 2f) / n, 0.15f, 0.85f);
+            var above = rect.Row > 0;
+            var y = above ? 1f - (float)rect.Row / n : 1f - (float)(rect.Row + rect.Height) / n;
+            trt.anchorMin = trt.anchorMax = new Vector2(cx, y);
+            trt.pivot = new Vector2(0.5f, above ? 0f : 1f);
+            trt.anchoredPosition = new Vector2(0, above ? 6f : -6f);
+            trt.SetAsLastSibling();
+            _dragTag.gameObject.SetActive(true);
         }
 
         private void Render(int index, bool[] solid)
@@ -274,8 +336,10 @@ namespace DailyLogic.Games.Rects
             var tactic = _model.PreviewedTactic;
             if (tactic != null && tactic.IsTarget(index)) overlay = WithAlpha(theme.Get(ColorRole.Accent), 0.6f);
             else if (tactic != null && tactic.IsFocus(index)) overlay = WithAlpha(theme.Get(ColorRole.Accent), 0.35f);
+            if (_flashAlpha > 0f && _flashRect.Contains(index, _model.Size))
+                overlay = WithAlpha(theme.Get(ColorRole.Error), _flashAlpha);
             if (_pressed && GridRect.Between(_start, _current, _model.Size).Contains(index, _model.Size))
-                overlay = WithAlpha(theme.Get(ColorRole.Accent), 0.45f);
+                overlay = _dragColor;
             tile.Overlay.color = overlay;
 
             // Số đã có hình đúng kích thước thì mờ đi, để mắt tập trung vào những số còn lại.
@@ -330,7 +394,26 @@ namespace DailyLogic.Games.Rects
             if (!_pressed) return;
             _pressed = false;
             if (_start == _current) _model.Tap(_start);
-            else _model.DrawRect(_start, _current);
+            else if (!_model.DrawRect(_start, _current) && !_model.IsSolved && !_model.Frozen)
+            {
+                // Hình bị từ chối (không có số / nhiều số): chớp đỏ chỗ vừa kéo + "bụp" nhẹ.
+                FeedbackService.Current?.Play(FeedbackEvent.Nope);
+                _flashRect = GridRect.Between(_start, _current, _model.Size);
+                if (_flash != null) StopCoroutine(_flash);
+                if (isActiveAndEnabled) _flash = StartCoroutine(FlashRejected());
+            }
+            RenderAll();
+        }
+
+        private IEnumerator FlashRejected()
+        {
+            yield return Tween.Run(0.35f, x =>
+            {
+                _flashAlpha = 0.6f * (1f - x);
+                RenderAll();
+            }, x => x);
+            _flashAlpha = 0f;
+            _flash = null;
             RenderAll();
         }
 

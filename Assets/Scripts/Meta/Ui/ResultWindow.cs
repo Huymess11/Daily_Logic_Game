@@ -4,6 +4,7 @@ using DailyLogic.Core.Ui;
 using DailyLogic.Meta.Achievements;
 using VContainer;
 using System.Linq;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -50,6 +51,8 @@ namespace DailyLogic.Meta.Ui
         private GameObject _secondary;
         private Text _unlocked;
         private AchievementsFacade _achievements;
+        private RectTransform _card;
+        private Coroutine _intro;
 
         [Inject]
         public void Construct(AchievementsFacade achievements) => _achievements = achievements;
@@ -61,6 +64,7 @@ namespace DailyLogic.Meta.Ui
             Ui.Dim(Root);
             var card = Ui.Panel("Card", Root, ColorRole.Surface);
             card.rectTransform.sizeDelta = new Vector2(920, 1120);
+            _card = card.rectTransform;
             UiFactory.Vertical(card.gameObject, 22, new RectOffset(64, 64, 72, 64), TextAnchor.MiddleCenter);
             UiFactory.FitHeight(card);
 
@@ -106,6 +110,30 @@ namespace DailyLogic.Meta.Ui
             var unlocked = _achievements.TakeRecent();
             _unlocked.gameObject.SetActive(unlocked.Count > 0);
             _unlocked.text = Loc.T("Thành tựu mới: ") + string.Join(", ", unlocked.Select(a => a.Name));
+
+            if (_intro != null) StopCoroutine(_intro);
+            if (isActiveAndEnabled) _intro = StartCoroutine(Intro(Params.Seconds));
+        }
+
+        /// <summary>Thẻ kết quả nảy vào, thời gian đếm lên từ 0, đến nơi thì chữ số nảy một nhịp và thành tựu mới nhảy theo.</summary>
+        private IEnumerator Intro(float seconds)
+        {
+            _card.localScale = Vector3.one * 0.82f;
+            yield return Tween.Run(0.32f, x => _card.localScale = Vector3.one * Mathf.LerpUnclamped(0.82f, 1f, x), Tween.EaseOutBack);
+            _card.localScale = Vector3.one;
+            yield return Tween.Run(Mathf.Clamp(seconds / 60f, 0.35f, 0.8f), x => _time.text = UiFactory.FormatTime(seconds * x));
+            _time.text = UiFactory.FormatTime(seconds);
+            yield return Tween.Pop(_time.transform, 1.18f, 0.26f);
+            if (_unlocked.gameObject.activeSelf) yield return Tween.Pop(_unlocked.transform, 1.15f, 0.24f);
+            _intro = null;
+        }
+
+        protected override void OnHide()
+        {
+            if (_intro != null) StopCoroutine(_intro);
+            _intro = null;
+            _card.localScale = Vector3.one;
+            _time.transform.localScale = Vector3.one;
         }
     }
 }

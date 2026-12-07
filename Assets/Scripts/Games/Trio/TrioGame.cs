@@ -230,11 +230,20 @@ namespace DailyLogic.Games.Trio
         {
             (Loc.T("Chào mừng tới Trio"), Loc.T("Mục tiêu: tìm đủ các bộ ba thẻ có trên bàn.")),
             (Loc.T("Bộ ba là gì"), Loc.T("Ba thẻ là một bộ ba khi với từng thuộc tính (số lượng, màu, hình, độ đậm), cả ba giống nhau hoặc cả ba khác nhau.")),
-            (Loc.T("Cách thao tác"), Loc.T("Chạm ba thẻ để chọn. Đúng bộ ba thì được ghi nhận; sai thì các thẻ được bỏ chọn.")),
+            (Loc.T("Độ đậm"), Loc.T("Hình có ba độ đậm: đậm (màu đặc), vừa (nhạt đi một nửa) và rất nhạt (gần trong suốt). Đề dễ chỉ dùng hình đậm; từ bậc Vừa trở đi mới có đủ ba độ đậm.")),
+            (Loc.T("Cách thao tác"), Loc.T("Chạm ba thẻ để chọn, chạm lại thẻ đang chọn để bỏ. Đúng bộ ba thì ba thẻ chuyển nền và được đếm ở dưới; sai thì thẻ lắc và được bỏ chọn, không bị phạt. Tìm đủ số bộ ba là thắng.")),
             (Loc.T("Cùng giải thử"), Loc.T("Ở mỗi bước, ba thẻ tô đậm là một bộ ba bạn cần chọn.")),
         };
 
         public string TutorialMoveHint(int value) => Loc.T("chạm ba thẻ tô đậm");
+
+        /// <summary>Mỗi bước là ba thẻ + cờ "đã tìm" (tự bật khi chọn đủ ba): để người chơi tự chạm.</summary>
+        public int TutorialHandsOnMoves => 4;
+        public bool OwnTileFx => true;
+
+        /// <summary>Thẻ được chọn rồi bỏ chọn khi thành bộ ba, nên bàn tay chỉ vào các thẻ của bộ chưa được chọn.</summary>
+        public IReadOnlyList<int> TutorialPointerTargets(IPuzzleBoard board, TacticHint tactic) =>
+            tactic.Focus.Where(card => board.ValueAt(card) == (int)TrioCell.Off).ToList();
 
         /// <summary>Số màn mỗi bậc theo Journey của trò Sets trong game gốc: 200 × 4.</summary>
         public IReadOnlyList<TrainingTier> TrainingTiers { get; } = new[]
@@ -280,7 +289,8 @@ namespace DailyLogic.Games.Trio
     public sealed class TrioBoardView : MonoBehaviour
     {
         private static readonly ColorRole[] Colors = { ColorRole.SymbolA, ColorRole.SymbolB, ColorRole.Success };
-        private static readonly float[] Fills = { 1f, 0.6f, 0.32f };
+        // Ba mức cách xa nhau (đậm / vừa / rất nhạt): người chơi phản ánh 0.6 và 0.32 cũ khó phân biệt.
+        private static readonly float[] Fills = { 1f, 0.55f, 0.2f };
 
         private UiFactory _ui;
         private TrioBoardModel _model;
@@ -373,7 +383,11 @@ namespace DailyLogic.Games.Trio
             RenderAll();
             var set = index - _model.CardCount;
             if (set >= 0 && _model.IsFound(set) && isActiveAndEnabled)
+            {
+                // Bộ cuối cùng thì để tiếng thắng của GameWindow lo.
+                if (!_model.IsSolved) FeedbackService.Current?.Play(FeedbackEvent.Goal, _model.FoundCount - 1);
                 StartCoroutine(Dance(new[] { _model.Level.SetA[set], _model.Level.SetB[set], _model.Level.SetC[set] }));
+            }
         }
 
         /// <summary>Ba thẻ của bộ vừa tìm được lần lượt nhảy lên, xoay một vòng rồi đáp xuống, tung sao lấp lánh.</summary>
@@ -410,6 +424,8 @@ namespace DailyLogic.Games.Trio
 
         private void HandleMissed(int[] cards)
         {
+            // Chế độ Ba mạng đã có tiếng "sai" riêng của GameWindow.
+            if (!_model.StrictMistakes) FeedbackService.Current?.Play(FeedbackEvent.Nope);
             foreach (var c in cards) StartCoroutine(Shake((RectTransform)_cards[c].transform));
         }
 
@@ -440,14 +456,14 @@ namespace DailyLogic.Games.Trio
     public sealed class TrioCardView : MonoBehaviour, IPointerClickHandler
     {
         private TrioBoardView _board;
-        private int _card;
+        internal int Index; // tên "Index" để TutorialHand.IndexCells tìm thấy thẻ
 
         public void Init(TrioBoardView board, int card)
         {
             _board = board;
-            _card = card;
+            Index = card;
         }
 
-        public void OnPointerClick(PointerEventData eventData) => _board.Click(_card);
+        public void OnPointerClick(PointerEventData eventData) => _board.Click(Index);
     }
 }

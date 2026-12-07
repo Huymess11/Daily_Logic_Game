@@ -5,6 +5,8 @@ using DailyLogic.Games;
 using DailyLogic.Games.Duo;
 using DailyLogic.Games.Pixel;
 using DailyLogic.Games.Stars;
+using DailyLogic.Games.Tint;
+using DailyLogic.Games.Trio;
 using DailyLogic.Meta.Tutorials;
 using NUnit.Framework;
 
@@ -51,6 +53,59 @@ namespace DailyLogic.Tests
             var game = new PixelGame();
             var board = new PixelBoardModel(game.LevelFor(LevelRequest.Tutorial()));
             FollowTutorial(game, board, (b, i) => ((PixelBoardModel)b).Tap(i));
+        }
+
+        /// <summary>
+        /// Trio: mỗi bước (ba thẻ + cờ "đã tìm") phải để người chơi tự chạm, không thành nút Áp dụng,
+        /// và bàn tay phải chỉ vào thẻ chứ không chỉ vào cờ.
+        /// </summary>
+        [Test]
+        public void Trio_tutorial_is_hands_on()
+        {
+            var game = new TrioGame();
+            var board = new TrioBoardModel(game.LevelFor(LevelRequest.Tutorial()));
+            FollowHandsOn(game, board, (b, i) => ((TrioBoardModel)b).Tap(i), board.CardCount);
+        }
+
+        /// <summary>Tint: một chạm tô cả mảng, nên bước hướng dẫn luôn để người chơi tự chạm.</summary>
+        [Test]
+        public void Tint_tutorial_is_hands_on()
+        {
+            var game = new TintGame();
+            var board = new TintBoardModel(game.LevelFor(LevelRequest.Tutorial()));
+            // Như view: màu của gợi ý được chọn sẵn, người chơi chỉ chạm mảng.
+            FollowHandsOn(game, board, (b, i) =>
+            {
+                var color = b.PreviewedTactic.Moves.First(m => m.index == i).value - 1;
+                ((TintBoardModel)b).Fill(i, color);
+            }, board.Size * board.Size);
+        }
+
+        private static void FollowHandsOn(IPuzzleGame game, IPuzzleBoard board, System.Action<IPuzzleBoard, int> tap, int cellCount)
+        {
+            var coach = new TutorialCoach(board, game);
+            coach.Begin();
+            var introPages = 0;
+            var guided = 0;
+            for (var step = 0; step < 300 && coach.IsActive; step++)
+            {
+                if (coach.ButtonLabel != null)
+                {
+                    Assert.AreEqual(0, guided, "sau phần giới thiệu không được có bước Áp dụng: " + coach.Title);
+                    introPages++;
+                    coach.Continue();
+                    continue;
+                }
+                var targets = coach.PointerTargets;
+                Assert.IsNotEmpty(targets, "bàn tay phải có chỗ để chỉ: " + coach.Title);
+                Assert.IsTrue(targets.All(i => i < cellCount), "bàn tay chỉ vào ô/thẻ thật trên bàn");
+                guided++;
+                tap(board, targets[0]);
+            }
+            Assert.AreEqual(game.TutorialIntro.Count, introPages);
+            Assert.Greater(guided, 0);
+            Assert.IsTrue(board.IsSolved);
+            coach.Dispose();
         }
 
         private static void FollowTutorial(IPuzzleGame game, IPuzzleBoard board, System.Action<IPuzzleBoard, int> tap)

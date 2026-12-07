@@ -98,7 +98,24 @@ namespace DailyLogic.Games.Trail
         {
             var length = Length;
             if (length > 1 && OrderAt(cell) == length - 1) Set(End, TrailCell.Empty);
-            else Extend(cell);
+            else if (!Extend(cell)) ExtendInLine(cell);
+        }
+
+        /// <summary>
+        /// Kéo nhanh làm ngón tay "nhảy cóc" qua vài ô cùng hàng/cột: đi lần lượt qua các ô ở giữa
+        /// (dừng ở ô đầu tiên không đi được), để đường không bị đứt vì vuốt nhanh.
+        /// </summary>
+        private void ExtendInLine(int cell)
+        {
+            var end = End;
+            int er = end / Size, ec = end % Size, r = cell / Size, c = cell % Size;
+            if (er != r && ec != c) return;
+            int dr = Math.Sign(r - er), dc = Math.Sign(c - ec);
+            for (int rr = er + dr, cc = ec + dc; ; rr += dr, cc += dc)
+            {
+                if (!Extend(rr * Size + cc)) return;
+                if (rr == r && cc == c) return;
+            }
         }
 
         public void Release() => EndAction();

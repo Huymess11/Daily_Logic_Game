@@ -69,6 +69,9 @@ namespace DailyLogic.Games.Rects
         /// <summary>Số thứ k đã có hình đúng kích thước chứa nó (để làm mờ con số).</summary>
         public bool IsClueSatisfied(int k) => RectsTactics.IsPlaced(Level, OwnerList(), k);
 
+        /// <summary>Mục tiêu nhỏ: số đã nằm trong đúng một hình chữ nhật đủ diện tích.</summary>
+        public override int CompletedGoals => Enumerable.Range(0, Level.ClueCells.Length).Count(IsClueSatisfied);
+
         private int[] OwnerList()
         {
             var owner = new int[Cells.Length];

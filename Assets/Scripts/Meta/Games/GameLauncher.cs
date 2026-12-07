@@ -647,14 +647,37 @@ namespace DailyLogic.Meta.Games
         /// </summary>
         private bool NeedsTutorial(IPuzzleGame game, System.Action then)
         {
+            _restart = (game, then);
             if (_tutorials.IsCompleted(game.Id)) return false;
+            StartTutorial(game, then);
+            return true;
+        }
+
+        /// <summary>Ván đang chơi gần nhất và cách mở lại nó (ván có lưu tiến độ thì mở lại đúng chỗ đang dở).</summary>
+        private (IPuzzleGame game, System.Action start) _restart;
+
+        /// <summary>
+        /// Xem lại hướng dẫn của một trò (nút trong popup Luật chơi). Xong hoặc thoát hướng dẫn thì quay lại
+        /// đúng ván đang chơi trước đó.
+        /// </summary>
+        public void ReplayTutorial(IPuzzleGame game)
+        {
+            var back = _restart.game == game ? _restart.start : null;
+            StartTutorial(game, back ?? (() =>
+            {
+                EndSession();
+                _ui.Back();
+            }));
+        }
+
+        private void StartTutorial(IPuzzleGame game, System.Action then)
+        {
             var bridge = new TutorialGameBridge(game, _tutorials, _ui, then);
             Start(game, LevelRequest.Tutorial(), bridge, SessionRules.Challenge, builder =>
             {
                 RegisterNoLoseCondition(builder);
                 builder.Register<TutorialCoach>(Lifetime.Scoped).As<ISessionCoach>();
             }, withCoach: true);
-            return true;
         }
 
         private static void RegisterNoLoseCondition(IContainerBuilder builder) =>

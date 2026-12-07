@@ -49,6 +49,15 @@ namespace DailyLogic.Meta.Ui
         private MascotBounce _mascot;
         private FxLayer _fx;
         private int _burstFrame, _burstCount;
+
+        /// <summary>Chuỗi nước đi sát nhau: mỗi nước cao hơn một bậc gam trưởng, nghe "lên dần" như đang vào nhịp.</summary>
+        private int _streak;
+        private float _lastMoveAt = -10f;
+        private static readonly int[] StreakSteps = { 0, 2, 4, 5, 7, 9, 11, 12 };
+        private const float StreakWindow = 1.6f;
+
+        /// <summary>Số mục tiêu nhỏ đã xong ở lần đổi trước (IPuzzleBoard.CompletedGoals); -1 = trò không đếm.</summary>
+        private int _goals = -1;
         private Image _boardRing;
         private readonly HashSet<RectTransform> _edged = new();
 
@@ -177,7 +186,11 @@ namespace DailyLogic.Meta.Ui
             _tools = tools.gameObject;
             AnchorBottom(tools, 300, 130);
             UiFactory.Horizontal(tools.gameObject, 24);
-            _undo = Ui.Button("Undo", tools, Loc.T("Hoàn tác"), () => _session?.Board.Undo(), ColorRole.Surface, ColorRole.TextPrimary, 36);
+            _undo = Ui.Button("Undo", tools, Loc.T("Hoàn tác"), () =>
+            {
+                _lastMoveAt = -10f; // hoàn tác thì chuỗi cao độ bắt đầu lại từ nốt gốc
+                _session?.Board.Undo();
+            }, ColorRole.Surface, ColorRole.TextPrimary, 36);
             _clear = Ui.Button("Clear", tools, Loc.T("Xóa hết"), () => _session?.Board.Clear(), ColorRole.Surface, ColorRole.TextPrimary, 36);
             _hintButton = Ui.Button("Hint", tools, Loc.T("Gợi ý"), ShowTactic, ColorRole.Surface, ColorRole.TextPrimary, 36).gameObject;
             Ui.Button("Rules", tools, Loc.T("Luật chơi"), () => Windows.Open<RulesWindow, IPuzzleGame>(_session.Game),
@@ -299,7 +312,10 @@ namespace DailyLogic.Meta.Ui
             _session.Board.Changed += HandleBoardChanged;
             _session.Board.Solved += HandleSolved;
             _session.Board.MistakeMade += HandleMistake;
+            _session.Board.InputRejected += HandleInputRejected;
             _session.Board.TileChanged += HandleTile;
+            _streak = 0;
+            _goals = _session.Board.CompletedGoals;
             _session.LoseCondition.Changed += HandleLoseConditionChanged;
             _session.LoseCondition.Lost += HandleLost;
             _session.Coach.Changed += RefreshCoach;
@@ -344,6 +360,14 @@ namespace DailyLogic.Meta.Ui
             _mistakeFlash = StartCoroutine(FlashMistake());
         }
 
+        /// <summary>Chạm vào ô đang bị khóa (ngoài bước hướng dẫn): "bụp" nhẹ và ô lắc, thay vì im lặng.</summary>
+        private void HandleInputRejected(int index)
+        {
+            _feedback.Play(FeedbackEvent.Nope);
+            _streak = 0;
+            if (_cells != null && _cells.TryGetValue(index, out var cell) && cell != null) Wobble.Play(cell, 6f);
+        }
+
         private IEnumerator FlashMistake()
         {
             Ui.SetRole(_timer, ColorRole.Error);
@@ -370,8 +394,20 @@ namespace DailyLogic.Meta.Ui
             CloseTactic();
             if (!_session.Board.IsSolved)
             {
-                _feedback.Play(FeedbackEvent.Tap);
-                if (_mascot != null) _mascot.Hop(16f, 1, 0.28f);
+                var now = Time.unscaledTime;
+                _streak = now - _lastMoveAt <= StreakWindow ? Mathf.Min(_streak + 1, StreakSteps.Length - 1) : 0;
+                _lastMoveAt = now;
+                var goals = _session.Board.CompletedGoals;
+                var reached = _goals >= 0 && goals > _goals;
+                _goals = goals;
+                // Xong thêm một mục tiêu nhỏ (hàng, vùng, đảo...): tiếng "ting" + con vật nhảy cao hơn, thay cho tiếng chạm.
+                _feedback.Play(reached ? FeedbackEvent.Goal : FeedbackEvent.Tap, StreakSteps[_streak]);
+                if (_mascot != null)
+                {
+                    if (reached) _mascot.Hop(30f, 1, 0.34f);
+                    else _mascot.Hop(16f, 1, 0.28f);
+                }
+                if (reached) Punch.Play(_boardFrame, 0.025f, 0.25f);
             }
             RefreshTools();
             SaveProgress();
@@ -491,6 +527,7 @@ namespace DailyLogic.Meta.Ui
         /// <summary>Một ô vừa đổi: ô nảy dẻo và bắn vài hạt màu quanh nó.</summary>
         private void HandleTile(int index)
         {
+            if (_session != null && _session.Game.OwnTileFx) return;
             if (_fx == null || _cells == null || !_cells.TryGetValue(index, out var cell) || cell == null || !cell.gameObject.activeInHierarchy) return;
             if (Time.frameCount != _burstFrame)
             {
@@ -556,6 +593,7 @@ namespace DailyLogic.Meta.Ui
             _session.Board.Changed -= HandleBoardChanged;
             _session.Board.Solved -= HandleSolved;
             _session.Board.MistakeMade -= HandleMistake;
+            _session.Board.InputRejected -= HandleInputRejected;
             _session.Board.TileChanged -= HandleTile;
             _session.LoseCondition.Changed -= HandleLoseConditionChanged;
             _session.LoseCondition.Lost -= HandleLost;

@@ -74,7 +74,8 @@ namespace DailyLogic.Games
 
         /// <summary>Đang chờ người chơi tự thao tác: các ô của bước này chưa đúng giá trị (theo thứ tự nước đi).</summary>
         public IReadOnlyList<int> PointerTargets => _phase == Phase.WaitPlayer && _tactic != null
-            ? _tactic.Moves.Where(m => _board.ValueAt(m.index) != m.value).Select(m => m.index).Distinct().ToList()
+            ? _game.TutorialPointerTargets(_board, _tactic)
+              ?? _tactic.Moves.Where(m => _board.ValueAt(m.index) != m.value).Select(m => m.index).Distinct().ToList()
             : Array.Empty<int>();
 
         public event Action Changed;
@@ -142,7 +143,7 @@ namespace DailyLogic.Games
             _board.PreviewTactic(_tactic);
             Title = Loc.F("Bước {0}: {1}", GuidedSteps, _tactic.Title);
 
-            if (_tactic.Moves.Count > AutoApplyThreshold)
+            if (_tactic.Moves.Count > _game.TutorialHandsOnMoves)
             {
                 _phase = Phase.WaitButton;
                 _board.InputFilter = _ => false;

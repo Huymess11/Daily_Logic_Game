@@ -13,7 +13,7 @@ namespace DailyLogic.Games.Isles
 
     /// <summary>
     /// Bàn Isles: mỗi "ô" của PuzzleBoard là một đường nối giữa hai đảo. Chạm vào khoảng giữa hai đảo
-    /// (hoặc kéo từ đảo này sang đảo kia) để đổi số cầu 0 → 1 → 2 → 0.
+    /// để đổi số cầu 0 → 1 → 2 → 0; kéo từ đảo này sang đảo kia thì chỉ thêm cầu (tối đa 2).
     /// </summary>
     public sealed class IslesBoardModel : PuzzleBoard<IslesLink>
     {
@@ -27,12 +27,29 @@ namespace DailyLogic.Games.Isles
 
         public bool IsIslandSatisfied(int island) => IslandSum(island) == Level.Numbers[island];
 
+        /// <summary>Mục tiêu nhỏ: đảo đã đủ số cầu.</summary>
+        public override int CompletedGoals => Enumerable.Range(0, Level.Numbers.Length).Count(IsIslandSatisfied);
+
         public void Cycle(int link)
         {
             if (IsSolved || Frozen) return;
             BeginAction();
             Set(link, (IslesLink)(((int)Cells[link] + 1) % 3));
             EndAction();
+        }
+
+        /// <summary>
+        /// Kéo từ đảo sang đảo: chỉ thêm cầu (0 → 1 → 2), không bao giờ xóa cầu.
+        /// Trả về false nếu đường nối đã đủ 2 cầu (không làm gì) để view báo "chưa được".
+        /// </summary>
+        public bool AddBridge(int link)
+        {
+            if (IsSolved || Frozen) return true;
+            if ((int)Cells[link] >= 2) return false;
+            BeginAction();
+            Set(link, (IslesLink)((int)Cells[link] + 1));
+            EndAction();
+            return true;
         }
 
         /// <summary>Đường nối giữa hai đảo (-1 nếu hai đảo không nhìn thấy nhau).</summary>

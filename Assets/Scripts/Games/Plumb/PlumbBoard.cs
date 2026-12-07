@@ -43,6 +43,9 @@ namespace DailyLogic.Games.Plumb
         public int SolvedValue(int index) => 4 + Pipe.TurnsTo(Level.Start[index], Level.Solution[index]);
 
         /// <summary>Các ô có nước: đi từ ô nguồn theo những đoạn ống nối khớp hai đầu.</summary>
+        /// <summary>Mục tiêu nhỏ: số ô đã có nước (mỗi lần mạng nước lan thêm là một tiếng "ting").</summary>
+        public override int CompletedGoals => Flow().Count(w => w);
+
         public bool[] Flow()
         {
             var wet = new bool[Cells.Length];
