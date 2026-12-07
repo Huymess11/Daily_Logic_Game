@@ -1,0 +1,778 @@
+# Bảng dịch tiếng Anh. Mỗi dòng: câu gốc tiếng Việt|bản dịch.
+# Viết \n cho xuống dòng, giữ nguyên khoảng trắng đầu/cuối (một số câu là mảnh ghép).
+# Thiếu dòng nào thì game hiện câu tiếng Việt; test LocalizationTests báo câu nào chưa dịch.
+ (khóa)| (locked)
+ và các ô đã biết| and the known cells
+ · xong {0} màn để mở bậc {1}| · finish {0} levels to unlock {1}
+ · {0} mạng| · {0} lives
+ · đạt ngày {0}| · earned {0}
+1. Mỗi hàng có đúng một ngôi sao.\n|1. Each row has exactly one star.\n
+1. Mỗi ô là một Chấm hoặc một Vòng.\n|1. Every cell is either a Dot or a Ring.\n
+1. Số ở đầu mỗi hàng/cột là độ dài các khối ô tô liên tiếp, theo đúng thứ tự.\n|1. The numbers at the start of each row/column are the lengths of its filled blocks, in order.\n
+2. Giữa hai khối có ít nhất một ô trống.\n|2. There is at least one empty cell between two blocks.\n
+2. Mỗi cột có đúng một ngôi sao.\n|2. Each column has exactly one star.\n
+2. Mỗi hàng và mỗi cột có số Chấm bằng số Vòng.\n|2. Every row and column has as many Dots as Rings.\n
+3. Không được có 3 ô giống nhau liền nhau theo hàng hoặc cột.\n|3. No three identical cells in a row, horizontally or vertically.\n
+3. Mỗi vùng màu có đúng một ngôi sao.\n|3. Each colored region has exactly one star.\n
+3. \"0\" nghĩa là cả hàng/cột trống.\n\n|3. \"0\" means the whole row/column is empty.\n\n
+30 ngày qua|Last 30 days
+4. Hai ngôi sao không được chạm nhau, kể cả theo đường chéo.\n\n|4. Stars may not touch, not even diagonally.\n\n
+4. Không có hai hàng giống hệt nhau, cũng không có hai cột giống hệt nhau.\n\n|4. No two rows are identical, and no two columns are identical.\n\n
+Ba mạng|Three Lives
+Ba ngày liền|Three in a Row
+Bàn này nhỏ hơn bình thường. Ở mỗi bước, ô tô nhạt là lý do, ô tô đậm là nơi bạn cần làm.|This board is smaller than usual. At each step, lightly highlighted cells are the reason and strongly highlighted cells are where you act.
+Bước {0}: {1}|Step {0}: {1}
+Bước đầu tiên|First Step
+Bạn đã nắm luật và vài kỹ thuật đầu tiên|You know the rules and your first techniques
+Bật|On
+Bắt đầu|Start
+Bắt đầu chơi|Start playing
+Bị giam trong một đường|Confined to one line
+Bỏ qua hướng dẫn|Skip tutorial
+Bỏ xa kỷ lục cũ {best}.|Way past your old record {best}.
+Chiến binh|Warrior
+Chuỗi dài nhất|Best streak
+Chuỗi hiện tại|Current streak
+{0} ngày liền giải trò này|{0} days in a row for this game
+Chào mừng tới Duo|Welcome to Duo
+Chào mừng tới Pixel|Welcome to Pixel
+Chào mừng tới Stars|Welcome to Stars
+Chúng cần đúng {0} sao và sẽ lấp đủ {1} {2} đó, nên các ô khác trong {3} là X.|They need exactly {0} stars and will fill those {1} {2}s, so every other cell in {3} is X.
+Chăm chỉ|Dedicated
+Chơi|Play
+Chơi lại|Play again
+Chơi màn {0}|Play level {0}
+Chơi tiếp|Continue
+Chưa giải|Not solved yet
+Chưa tới một nửa thời gian chuẩn {par}.|Under half the par time {par}.
+Chạm một ô trống để điền Chấm, chạm lần nữa thành Vòng, lần nữa để xóa. Ô in đậm là đề cho sẵn, không sửa được.|Tap an empty cell for a Dot, again for a Ring, again to clear. Bold cells are given and cannot be changed.
+Chạm một ô để tô, chạm lần nữa để đánh X (chắc chắn trống), lần nữa để xóa. Giữ và kéo để tô nhiều ô.|Tap a cell to fill it, again to mark X (surely empty), again to clear. Hold and drag to fill many cells.
+Chạm một ô để đánh X (chắc chắn không có sao). Chạm lần nữa để đặt sao, lần nữa để xóa. Giữ và kéo để đánh X nhiều ô một lúc.|Tap a cell to mark X (surely no star). Tap again to place a star, again to clear. Hold and drag to mark many cells at once.
+Chạm: Chấm → Vòng → trống. Ô in đậm là đề cho sẵn.|Tap: Dot → Ring → empty. Bold cells are given.
+Chạm: X → sao → trống. Giữ và kéo để đánh X nhiều ô.|Tap: X → star → empty. Hold and drag to mark X on many cells.
+Chạm: tô → X → trống. Giữ và kéo để tô nhiều ô.|Tap: fill → X → empty. Hold and drag to fill many cells.
+Chấm|Dot
+Chỉ còn một chỗ|Only one spot left
+Chọn ngày · ô tô màu: đã giải hết|Pick a day · filled: all solved
+Chồng khối|Block overlap
+Chủ nhật|Sunday
+Cài đặt|Settings
+Các ô tô đậm được điền theo đó (ô trống thì đánh X).|The highlighted cells are filled accordingly (empty ones get an X).
+Cách thao tác|Controls
+Có nghề|Skilled
+Cùng giải thử|Let's try one
+Cấp kỹ năng {0} ({1}/{2} EXP)\n{3}|Skill level {0} ({1}/{2} EXP)\n{3}
+Cấp kỹ năng {0} · {1}/{2} EXP|Skill level {0} · {1}/{2} EXP
+Cặp giống nhau|Matching pair
+Cột |Column
+Cột đậm: giải đúng ngày · cột nhạt: giải bù · vạch mỏng: chưa giải|Solid: solved on the day · faded: solved later · thin line: not solved
+Daily Logic · bản {0}|Daily Logic · version {0}
+Dám thử thách|Challenger
+Dễ|Easy
+Giao diện tối: {0}|Dark theme: {0}
+Giải 10 đề hằng ngày không dùng gợi ý.|Solve 10 daily puzzles without hints.
+Giải hết các trò trong cùng một ngày, đúng ngày.|Solve every game's puzzle on its own day.
+Giải một trò 3 ngày liên tiếp.|Solve one game 3 days in a row.
+Giải một trò 30 ngày liên tiếp.|Solve one game 30 days in a row.
+Giải một trò 7 ngày liên tiếp.|Solve one game 7 days in a row.
+Giải một đề hằng ngày dưới 1 phút, không dùng gợi ý.|Solve a daily puzzle in under 1 minute without hints.
+Giải trước khi hết giờ, không có gợi ý. Hết giờ được cứu một lần (+30 giây).|Solve before time runs out, no hints. You can be rescued once (+30 seconds).
+Giải tổng cộng 25 đề hằng ngày.|Solve 25 daily puzzles in total.
+Giải ít nhất một đề hằng ngày của mỗi trò.|Solve at least one daily puzzle of every game.
+Giải đề hằng ngày đầu tiên.|Solve your first daily puzzle.
+Gợi ý|Hint
+Gợi ý \"3 1\" nghĩa là: một khối 3 ô tô liền nhau, rồi ít nhất một ô trống, rồi một khối 1 ô.|The clue \"3 1\" means: a block of 3 filled cells, then at least one empty cell, then a block of 1.
+Hai ngôi sao không được nằm cạnh nhau, kể cả theo đường chéo.|Two stars may not be next to each other, not even diagonally.
+Hai {0} đứng cạnh nhau trong {1}. Thêm một {2} nữa sẽ thành 3 ô liền nhau, |Two {0}s sit side by side in {1}. One more {2} would make three in a row,
+Hiện lỗi ngay khi điền|Show errors while filling
+Hoàn hảo!|Perfect!
+Hoàn thành!|Complete!
+Hoàn tác|Undo
+Hàng |Row
+Hãy xóa nó trước, mọi suy luận dựa trên ô này đều sẽ sai theo.|Clear it first: every deduction built on this cell would be wrong too.
+Hôm nay|Today
+Hướng dẫn|Tutorial
+Hướng dẫn {0}|{0} tutorial
+Hẹn giờ|Time Attack
+Hẹn giờ, ba mạng, đua, bất khả, khổng lồ|Time attack, three lives, race, impossible, big
+Hết giờ!|Time's up!
+Hết mạng!|Out of lives!
+Hủy|Cancel
+Khi bí, bấm Gợi ý để xem bước suy luận tiếp theo|When stuck, tap Hint to see the next deduction
+Khi một hàng đã đủ một nửa là Chấm, các ô còn lại đều là Vòng.|Once a row is half Dots, all its remaining cells are Rings.
+Khó|Hard
+Không bỏ cuộc!|Never gave up!
+Không còn bước suy luận ngắn nào. Ô được tô sáng là {0}; |No short deduction left. The highlighted cell is {0};
+Không cần một gợi ý nào.|Not a single hint needed.
+Không gợi ý, không hoàn tác.|No hints, no undos.
+Không quá hai|No more than two
+Không thể nhanh hơn!|Can't be faster!
+Không tì vết!|Flawless!
+Không được chạm nhau|No touching
+Không được có 3 ô giống nhau liền nhau theo hàng hoặc cột. Không có hai hàng (hay hai cột) giống hệt nhau.|No three identical cells in a row, horizontally or vertically. No two rows (or two columns) may be identical.
+Không được trùng|No duplicates
+Kiên trì!|Persistent!
+Kẹp giữa|Sandwich
+Kỷ lục mới!|New record!
+Luyện tập|Training
+Luyện tập  ›|Training  ›
+Luật chơi|Rules
+Luật chơi |How to play
+Làm tốt lắm!|Well done!
+Lâu hơn thường lệ, nhưng vẫn về đích.|Slower than usual, but you made it.
+Lên cấp! |Level up!
+Lưới 10×10|10×10 grid
+Lưới 6×6|6×6 grid
+Lưới 6×6, chỉ cần cặp, kẹp giữa, đủ một nửa|6×6 grid, only pairs, sandwiches and half-full lines
+Lưới 6×6, chỉ cần kỹ thuật cơ bản|6×6 grid, basic techniques only
+Lưới 6×6, cần luật không trùng hoặc thử và loại trừ|6×6 grid, needs no-duplicates or trial and elimination
+Lưới 7×7, cần suy luận bị giam trong một đường|7×7 grid, needs confined-to-one-line reasoning
+Lưới 8×8|8×8 grid
+Lưới 8×8, cần nhóm bị giam hoặc thử đặt sao|8×8 grid, needs confined groups or trial stars
+Lưới 8×8, cần thử và loại trừ|8×8 grid, needs trial and elimination
+Mai lại có đề mới.|A new puzzle arrives tomorrow.
+Màn chơi theo độ khó, tăng cấp kỹ năng|Levels by difficulty, raise your skill level
+Màn tiếp theo|Next level
+Mạng {0}/{1}|Lives {0}/{1}
+Mẹo: bắt đầu từ hàng có số lớn. Ví dụ hàng 6 ô có gợi ý 4: dù đặt khối ở đâu, 2 ô giữa luôn được tô.|Tip: start with rows that have big numbers. In a 6-cell row with clue 4, wherever the block goes, the middle 2 cells are always filled.
+Mẹo: hai ô giống nhau đứng cạnh nhau thì hai ô kẹp hai đầu phải là loại kia. |Tip: when two identical cells sit side by side, the cells at both ends must be the other kind.
+Mẹo: đánh X vào những ô chắc chắn không thể có sao. Khi một vùng chỉ còn một ô trống, đó là vị trí của sao.|Tip: mark X on cells that surely can't hold a star. When a region has only one empty cell left, the star goes there.
+Mọi kết quả, chuỗi ngày, tiến độ luyện tập, thử thách và ván đang chơi dở sẽ bị xóa. Không thể hoàn tác.|All results, streaks, training progress, challenges and unfinished games will be deleted. This cannot be undone.
+Mọi nước đi đều chắc chắn.|Every move was certain.
+Mọi ô còn trống của {0} được tô sáng đều nằm trong {1}. |All open cells of the highlighted {0} lie in {1}.
+Mỗi hàng, cột và vùng chỉ có một sao, và hai sao không được chạm nhau. |Each row, column and region has only one star, and stars may not touch.
+Mỗi hàng, mỗi cột và mỗi vùng màu có đúng một ngôi sao. Hai sao không được chạm nhau, kể cả theo đường chéo.|Each row, column and colored region has exactly one star. Stars may not touch, not even diagonally.
+Mỗi nước đi phạm luật bị hủy và mất một mạng, không có gợi ý. Hết mạng được cứu một lần (+1 mạng).|Every move that breaks a rule is undone and costs a life; no hints. You can be rescued once (+1 life).
+Một tuần bền bỉ|A Steady Week
+Mở một ô|Reveal a cell
+Mục tiêu: tô các ô để hiện ra hình ẩn. Các con số ở đầu hàng và đầu cột cho biết cách tô.|Goal: fill cells to reveal a hidden picture. The numbers at the start of each row and column tell you how.
+Mục tiêu: điền mọi ô bằng Chấm hoặc Vòng. Mỗi hàng và mỗi cột có số Chấm bằng số Vòng.|Goal: fill every cell with a Dot or a Ring. Each row and column has as many Dots as Rings.
+Mục tiêu: đặt các ngôi sao lên lưới sao cho mỗi hàng, mỗi cột và mỗi vùng màu có đúng một ngôi sao.|Goal: place stars so that every row, column and colored region has exactly one star.
+Nhanh gấp đôi thời gian chuẩn {par}.|Twice as fast as the par time {par}.
+Nhanh hơn kỷ lục cũ {best}.|Faster than your old record {best}.
+Nhanh như chớp|Lightning
+Nhanh như chớp!|Lightning fast!
+Nhanh nhất|Fastest
+Nhóm {0} bị giam|Confined group of {0}
+Nếu đặt sao vào ô tô đậm, {0} tô nhạt sẽ không còn ô nào cho sao (mọi ô còn lại của nó đều bị ngôi sao đó chặn). Vì vậy ô tô đậm là X.|If a star went in the highlighted cell, the lightly highlighted {0} would have no room left for its star (every remaining cell would be blocked). So the highlighted cell is X.
+Phần đã điền của {0} giống hệt {1}. Nếu hai ô trống điền giống {2}, |The filled part of {0} matches {1} exactly. If its two empty cells copied {2},
+Quanh một ngôi sao|Around a star
+Rung hiện chỉ có trên Android.|Vibration currently works on Android only.
+Rung khi chơi: {0}|Vibration: {0}
+Sao của {0} vì vậy phải nằm trong {1}, nên các ô khác của {2} là X.|So the star of {0} must be in {1}, and the other cells of {2} are X.
+Sửa ô sai|Fix a wrong cell
+Thoát|Exit
+Thành tựu|Achievements
+Thành tựu  ›|Achievements  ›
+Thành tựu mới: |New achievements:
+Thêm 1 mạng|Add 1 life
+Thêm {0:0} giây|Add {0:0} seconds
+Thói quen|Habit
+Thần tốc!|Blazing!
+Thắng 10 thử thách.|Win 10 challenges.
+Thắng một thử thách.|Win a challenge.
+Thắng thử thách!|Challenge won!
+Thắng trong {0}|Won in {0}
+Thống kê|Stats
+Thời gian chuẩn cho lưới này là {par}.|Par time for this grid is {par}.
+Thứ ba|Tuesday
+Thứ bảy|Saturday
+Thứ hai|Monday
+Thứ năm|Thursday
+Thứ sáu|Friday
+Thứ tư|Wednesday
+Thử thách|Challenges
+Thử thách hôm nay  ›|Today's challenges  ›
+Thử và loại trừ|Trial and elimination
+Thử đặt sao|Trial star
+Thử đặt {0} vào ô tô đậm rồi suy tiếp bằng các kỹ thuật cơ bản (cặp, kẹp giữa, đủ một nửa) |Try a {0} in the highlighted cell and continue with the basic techniques (pair, sandwich, half full)
+Tiếp|Next
+Trung bình|Average
+Trọn vẹn một ngày|Full Day
+Trở về|Back
+Tô ô theo các con số ở đầu hàng và đầu cột để hiện ra một bức hình ẩn.|Fill cells by the numbers at the start of each row and column to reveal a hidden picture.
+Tắt|Off
+Tốt nghiệp bậc Dễ|Easy Graduate
+Tốt nhất {0} · {1}|Best {0} · {1}
+Tự lực|Self-reliant
+Tự lực!|Self-reliant!
+Tự suy ra từ đầu tới cuối.|You deduced it all on your own.
+Tự đánh X khi đặt sao|Auto X when placing a star
+Ván này chưa xong|This game isn't finished
+Vì vậy mọi ô cùng hàng, cùng cột, cùng vùng hoặc kề bên ngôi sao được tô sáng đều là X.|So every cell in the same row, column or region as the highlighted star, or next to it, is X.
+Vòng|Ring
+Vượt chính mình!|Beat yourself!
+Về danh sách|Back to list
+Về thử thách|Back to challenges
+Về trang chủ|Home
+Vừa|Medium
+Xem lại hướng dẫn|Replay tutorials
+Xong bậc {0}!|{0} tier complete!
+Xong 20 màn bậc Dễ của một trò.|Finish 20 Easy stages in one game.
+Xong hướng dẫn!|Tutorial complete!
+Xong màn {0}|Level {0} done
+Xong rồi!|Done!
+Xóa|Delete
+Xóa hết|Clear
+Xóa toàn bộ dữ liệu|Delete all data
+Xóa toàn bộ dữ liệu?|Delete all data?
+Xếp khối theo ô đã biết|Blocks around known cells
+\n\nCác ô tô đậm sẽ được điền giúp bạn.|\n\nThe highlighted cells will be filled for you.
+\n\nHãy {0} ở ô tô đậm.|\n\nNow {0} on the highlighted cells.
+cột|column
+cột {0}|column {0}
+hai đường sẽ trùng nhau, nên phải điền ngược lại.|the two lines would be identical, so they must be filled the other way.
+hoàn tác {0} lần|{0} undos
+hàng|row
+hàng {0}|row {0}
+hôm nay|today
+không dùng gợi ý|no hints
+không hoàn tác|no undos
+mỗi ngày một câu đố|one puzzle a day
+ngày |
+ngày liên tiếp giải hết {0} trò|days in a row with all {0} games solved
+nên ô ở đầu cặp là {0}.|so the cells at the ends of the pair are {0}s.
+sau khi biết ô này, hãy thử tìm tiếp.|once you know it, keep going.
+thì sẽ phạm luật. Vậy ô đó là {0}.|and a rule breaks. So that cell is a {0}.
+trống|empty
+tô (chạm 1 lần)|fill (tap once)
+tổng cộng {0} lần thắng|{0} wins in total
+vùng|region
+vùng màu|colored region
+xóa|clear
+{0} có gợi ý {1}. Thử mọi cách xếp các khối khớp gợi ý|{0} has clue {1}. Trying every placement of the blocks that fits the clue
+{0} gợi ý|{0} hints
+{0} ngày gần nhất · thời gian giải|Last {0} days · solve time
+{0} {1} được tô sáng chỉ còn chỗ trong {2} {3} ({4}). |The {0} highlighted {1}s only have room in {2} {3}s ({4}).
+{0} · cấp kỹ năng {1}|{0} · skill level {1}
+{0} · {1} · màn {2}|{0} · {1} · level {2}
+{0} ô luôn trống|{0} cells are always empty
+{0} ô luôn được tô|{0} cells are always filled
+{0} ô luôn được tô và {1} ô luôn trống|{0} cells are always filled and {1} always empty
+{0} đã có đủ {1} {2}, nên mọi ô còn trống là {3}.|{0} already has {1} {2}s, so every empty cell is a {3}.
+{0} được tô sáng chỉ còn đúng một ô có thể đặt sao, nên sao phải ở đó.|The highlighted {0} has only one cell left that can hold a star, so the star goes there.
+{0}. Mỗi màn +{1} EXP.\n|{0}. Each level +{1} EXP.\n
+{0}: thắng {1} lần|{0}: {1} wins
+{0}×{1}{2} · chưa chơi|{0}×{1}{2} · not played
+{0}×{1}{2} · thua {3} lần|{0}×{1}{2} · lost {3} times
+Áp dụng|Apply
+Âm thanh: {0}|Sound: {0}
+Ô nằm giữa hai {0} trong {1} phải là {2}, nếu không sẽ thành 3 {3} liền nhau.|The cell between two {0}s in {1} must be a {2}, otherwise there would be three {3}s in a row.
+Ô được tô sáng đang là {0} nhưng không khớp với lời giải. |The highlighted cell is {0} but doesn't match the solution.
+ô tô|filled
+Đa năng|All-rounder
+Đang chơi dở · |In progress ·
+Điền Chấm và Vòng: mỗi hàng, mỗi cột có số Chấm bằng số Vòng và không có 3 ô giống nhau liền nhau.|Fill in Dots and Rings: each row and column has as many Dots as Rings and no three identical cells in a row.
+Điền ô này|Fill this cell
+Đã bật lại: hướng dẫn sẽ hiện khi mở mỗi trò|Re-enabled: tutorials will show when you open each game
+Đã dùng lượt cứu · thử lại từ đầu nhé|Rescue already used · try again from the start
+Đã giải|Solved
+Đã giải trong |Solved in
+Đã hiểu|Got it
+Đã thắng {0} thử thách|{0} challenges won
+Đã xong cả bậc · chơi lại màn cuối|Tier complete · replay the last level
+Đã xong màn này trước đó · không cộng EXP|Already completed · no EXP
+Đã xong {0}/{1} màn{2}|{0}/{1} levels done{2}
+Đã đạt {0}/{1}|{0}/{1} earned
+Đã đạt {0}/{1} thành tựu|{0}/{1} achievements earned
+Đã đủ một nửa|Half full
+Đóng|Close
+Được cứu một lần trong mỗi lượt chơi|You can be rescued once per attempt
+Đạt cấp kỹ năng 3 ở một trò.|Reach skill level 3 in a game.
+Đầu óc sắc bén!|Sharp mind!
+Đề hằng ngày|Daily puzzle
+Đề khó, nhưng bạn đã giải được.|A tough one, but you solved it.
+Đề ngày {0} · không tính vào chuỗi|Puzzle of {0} · doesn't count toward the streak
+Đề {0}: lưới {1}×{2} · chuỗi {3} ngày|Puzzle for {0}: {1}×{2} grid · {3}-day streak
+Đề đổi mỗi ngày · hôm nay thắng {0}/{1} · |New puzzles daily · won today {0}/{1} ·
+Đọc con số|Reading the numbers
+điền Chấm (chạm 1 lần)|place a Dot (tap once)
+điền Vòng (chạm 2 lần)|place a Ring (tap twice)
+đánh X (chạm 1 lần)|mark X (tap once)
+đánh X (chạm 2 lần)|mark X (tap twice)
+đặt sao (chạm 2 lần)|place a star (tap twice)
+Ở mỗi bước, hàng/cột tô nhạt là nơi đang xét, ô tô đậm là nơi bạn cần làm.|At each step, the lightly highlighted row/column is the one being examined; strongly highlighted cells are where you act.
+Ở mỗi bước, ô tô nhạt là lý do, ô tô đậm là nơi bạn cần điền.|At each step, lightly highlighted cells are the reason; strongly highlighted cells are where you fill.
+sao|star
+CN|Sun
+T2|Mon
+T3|Tue
+T4|Wed
+T5|Thu
+T6|Fri
+T7|Sat
+Ngôn ngữ: {0}|Language: {0}
+Trái tim|Heart
+Ngôi nhà|House
+Cái cây|Tree
+Chú mèo|Cat
+Cây nấm|Mushroom
+Thuyền buồm|Sailboat
+Con cá|Fish
+Chiếc ô|Umbrella
+Tranh {0}/{1}|Picture {0}/{1}
+Bức tranh: {0}|Picture: {0}
+Đã sưu tầm {0}/{1} bức|{0}/{1} pictures collected
+Bức tiếp theo|Next picture
+Về bộ sưu tập|Back to gallery
+Bạn đã sưu tầm đủ bộ tranh!|You've collected every picture!
+Họa sĩ|Painter
+Hoàn thành 5 bức trong bộ sưu tập tranh.|Complete 5 pictures in the gallery.
+Bộ sưu tập tranh|Picture Gallery
+Đã sưu tầm {0}/{1} bức · mỗi bức là một đề Pixel vẽ tay|{0}/{1} collected · each picture is a hand-drawn Pixel puzzle
+Hoàn thành trong {0}|Completed in {0}
+Bức {0}|Picture {0}
+Chạm để vẽ|Tap to draw
+Giải bức trước để mở|Solve the previous one to unlock
+Bộ sưu tập tranh  ›|Picture Gallery  ›
+Giải đề Pixel vẽ tay, hiện ra những bức tranh có màu|Solve hand-drawn Pixel puzzles to reveal colorful pictures
+Đã chọn|Selected
+Chưa chọn|Not selected
+Cần giữ ít nhất một trò.|Keep at least one game.
+Chọn trò hằng ngày|Choose daily games
+Mỗi ngày một bộ câu đố logic mới. Không cần đoán: mọi đề đều giải được bằng suy luận.|A fresh set of logic puzzles every day. No guessing: every puzzle can be solved by reasoning.
+Màn hình chính chỉ hiện những trò bạn chọn. Có thể đổi bất cứ lúc nào trong Cài đặt.|The home screen only shows the games you pick. You can change this anytime in Settings.
+Sẵn sàng!|Ready!
+Giải hết các trò đã chọn trong ngày để giữ chuỗi ngày. Lần đầu chơi mỗi trò sẽ có hướng dẫn ngắn, và nút Gợi ý luôn giải thích từng bước suy luận.|Solve all your chosen games each day to keep your streak. Each game starts with a short tutorial the first time, and the Hint button always explains the next deduction step.
+Xong|Done
+Kiểu giao diện|Interface style
+Kiểu giao diện: {0}|Interface style: {0}
+Chạm một kiểu để áp dụng. Màu bàn chơi, nút và độ bo góc đều đổi theo.|Tap a style to apply it. Board colors, buttons and corner rounding all change with it.
+Đang dùng|In use
+Cổ điển|Classic
+Xanh lam dịu, bo góc vừa|Soft blue, medium corners
+Đại dương|Ocean
+Xanh ngọc mát mắt|Cool teal, easy on the eyes
+Hoàng hôn|Sunset
+Cam ấm, nút bo tròn|Warm orange, pill buttons
+Rừng xanh|Forest
+Xanh lá trầm, góc gọn|Deep green, tight corners
+Giấy trắng|Paper
+Tối giản đen trắng, góc vuông|Minimal black and white, square corners
+Kẹo ngọt|Candy
+Hồng tím tươi, bo tròn mềm|Bright pink and violet, soft round corners
+Chọn|Pick
+Chuyên gia|Expert
+Lưới 9×9, cần nhóm bị giam hoặc thử đặt sao|9×9 grid, needs confined groups or trial stars
+Lưới 10×10, cần thử và loại trừ|10×10 grid, needs trial and elimination
+Lưới 12×12|12×12 grid
+Màn {0}–{1}|Stages {0}–{1}
+Daily Logic|Daily Logic
+Sổ tay giấy mực|Ink notebook
+Giấy kẻ dòng, nét bút vẽ tay, chữ viết tay|Ruled paper, hand-drawn ink, handwriting
+Sổ Tay Logic|Logic Notebook
+Sổ điểm|Report card
+Hộp bút|Pencil case
+Lật trang · trang tô màu: đã làm hết bài|Flip the pages · colored page: all done
+Vở bài tập  ›|Workbook  ›
+Vở bài tập|Workbook
+Bài tập từ dễ tới khó, lên lớp kỹ năng|Exercises from easy to hard, level up your skill
+Bài kiểm tra hôm nay  ›|Today's quiz  ›
+Bài kiểm tra|Quiz
+Làm bài có giờ và ba lần sai, đề mới mỗi ngày|Timed and three-strike quizzes, new every day
+Trang tô màu  ›|Coloring pages  ›
+Trang tô màu|Coloring pages
+Giải đề Pixel để tô màu những bức vẽ tay|Solve Pixel puzzles to color hand-drawn pictures
+Nhãn dán  ›|Stickers  ›
+Nhãn dán|Stickers
+Nhãn dán mới: |New sticker: 
+Đã dán {0}/{1}|{0}/{1} stuck
+Làm bài|Start
+Viết tiếp|Keep writing
+Làm lại|Redo
+Chưa làm|Not done
+Đang viết dở · |In progress · 
+Làm xong trong |Done in 
+Gấp vở|Close book
+Tẩy|Erase
+Xóa trang|Clear page
+Nhắc bài|Hint
+Đề bài|Rules
+Ghi vào|Write it
+Điểm 10!|Full marks!
+Giỏi lắm, thưởng sao!|Gold star!
+Nộp bài!|Handed in!
+Xong bài!|All done!
+Kỷ lục mới trong sổ!|New record in the book!
+Mai lật trang mới nhé.|A new page tomorrow.
+Chạm một lần để gạch X, hai lần để vẽ sao, ba lần để tẩy. Giữ và kéo để gạch X nhiều ô.|Tap once to cross, twice to draw a star, three times to erase. Hold and drag to cross many cells.
+Chạm một lần để chấm, hai lần để khoanh vòng, ba lần để tẩy. Ô in đậm là đề cho sẵn.|Tap once for a dot, twice to circle, three times to erase. Bold cells are given.
+Chạm một lần để tô, hai lần để gạch X, ba lần để tẩy. Giữ và kéo để tô nhiều ô.|Tap once to fill, twice to cross, three times to erase. Hold and drag to fill many cells.
+thuộc số {0}|part of the {0}
+Chỉ một cách đặt|Only one way
+Số {0} cần một hình chữ nhật {0} ô chứa nó, không chứa số nào khác và không đè lên hình đã có. |The {0} needs a rectangle of {0} cells that contains it, no other number, and no cell of another shape.
+Chỉ còn đúng một cách đặt như vậy, chính là vùng tô đậm.|There is exactly one such placement: the highlighted area.
+Phần chung|Shared cells
+Số {0} còn {1} cách đặt, nhưng cách nào cũng phủ các ô tô đậm. |The {0} still has {1} placements, but every one of them covers the highlighted cells.
+Vậy các ô đó chắc chắn thuộc hình của số {0}.|So those cells must belong to the {0}'s rectangle.
+Chỉ một số với tới|Only one number reaches
+Ô viền đậm chỉ nằm trong các cách đặt của số {0}; không số nào khác với tới được. |The outlined cell only lies in placements of the {0}; no other number can reach it.
+Vậy nó thuộc hình của số {0}, cùng với các ô mà mọi cách đặt qua nó đều phủ.|So it belongs to the {0}, together with the cells every placement through it covers.
+Thử lần lượt {0} cách đặt số {1}: {2} cách dẫn tới mâu thuẫn |Try each of the {0} placements of the {1}: {2} lead to a contradiction
+(có số không còn chỗ đặt, hoặc có ô không hình nào phủ được). Các ô tô đậm có trong mọi cách còn lại.|(a number with no room left, or a cell no shape can cover). The highlighted cells are in every remaining placement.
+Chia lưới thành các hình chữ nhật: mỗi hình chứa đúng một số, và số đó là số ô của hình.|Split the grid into rectangles: each holds exactly one number, and that number is its cell count.
+1. Chia toàn bộ lưới thành các hình chữ nhật (hình vuông cũng được).\n|1. Split the whole grid into rectangles (squares count too).\n
+2. Mỗi hình chứa đúng một số.\n|2. Each rectangle holds exactly one number.\n
+3. Số trong hình bằng số ô của hình.\n\n|3. The number equals the rectangle's cell count.\n\n
+Mẹo: bắt đầu từ số lớn nằm sát mép hoặc ở góc, nơi chỉ có ít cách đặt.|Tip: start with big numbers near an edge or corner, where few placements fit.
+Kéo từ góc này tới góc kia để vẽ hình. Chạm vào hình để xóa.|Drag from one corner to the other to draw. Tap a rectangle to erase it.
+Chào mừng tới Rects|Welcome to Rects
+Mục tiêu: chia cả lưới thành các hình chữ nhật. Mỗi hình chứa đúng một số.|Goal: split the whole grid into rectangles. Each rectangle holds exactly one number.
+Số trong hình là số ô của hình. Số 6 có thể là hình 1×6, 2×3, 3×2 hoặc 6×1.|The number is the rectangle's cell count. A 6 can be 1×6, 2×3, 3×2 or 6×1.
+Kéo từ một góc tới góc đối diện để vẽ hình. Vẽ đè lên hình cũ sẽ thay hình cũ. Chạm vào hình để xóa.|Drag from one corner to the opposite one to draw. Drawing over a rectangle replaces it. Tap a rectangle to erase it.
+Ở mỗi bước, con số được tô nhạt là số đang xét, các ô tô đậm là nơi bạn cần vẽ.|At each step, the lightly highlighted number is the one in focus, and the strongly highlighted cells are where to draw.
+kéo để vẽ hình chữ nhật|drag to draw the rectangle
+Lưới 5×5, mỗi số chỉ có một cách đặt|5×5 grid, each number fits only one way
+Lưới 6×6, cần tìm phần chung|6×6 grid, needs shared cells
+Lưới 8×8, cần ô chỉ một số với tới|8×8 grid, needs cells only one number reaches
+xoay {0}°|turned {0}°
+Khớp mép và ô bên cạnh|Edges and neighbors
+Không đầu ống nào được chĩa ra mép lưới, và hai ô cạnh nhau phải cùng nối hoặc cùng không nối vào nhau. |No pipe end may point off the grid, and two neighboring cells must either both connect to each other or both not.
+Chỉ riêng điều đó đã đủ để biết hướng của các ô tô đậm.|That alone fixes the direction of the highlighted cells.
+Không nối hai đầu cụt|Don't join two dead ends
+Hai ô chỉ có một đầu ống mà nối vào nhau sẽ thành một cặp tách rời khỏi mạng. |Two single-end cells joined to each other would form a pair cut off from the network.
+Loại các hướng đó thì biết được hướng của các ô tô đậm.|Ruling those out fixes the direction of the highlighted cells.
+Không khép vòng, không bỏ rơi cụm|No loops, no stranded groups
+Mạng không có vòng kín, và cụm ống nào cũng phải còn lối ra để nối vào phần còn lại. |The network has no closed loops, and every group of pipes needs a way out to join the rest.
+Loại các hướng vi phạm thì biết được hướng của các ô tô đậm.|Ruling out the directions that break this fixes the highlighted cells.
+Thử từng hướng của một ô: hướng nào dẫn tới mâu thuẫn (vòng kín, cụm bị cô lập, hoặc ô không còn hướng nào) thì loại. |Try each direction of a cell: any that leads to a contradiction (a loop, a stranded group, or a cell with no direction left) is ruled out.
+Từ đó suy ra hướng của các ô tô đậm.|That gives the direction of the highlighted cells.
+Xoay các đoạn ống để nối tất cả thành một mạng liền: không đầu ống nào hở, không có vòng kín.|Rotate the pipes so everything joins into one network: no open ends, no loops.
+1. Chạm một ô để xoay đoạn ống 90°.\n|1. Tap a cell to rotate its pipe 90°.\n
+2. Mọi đầu ống phải nối khớp với ô bên cạnh; không đầu nào chĩa ra mép lưới.\n|2. Every pipe end must meet the neighboring cell; none may point off the grid.\n
+3. Tất cả ô nối thành một mạng duy nhất, không có vòng kín.\n\n|3. All cells join into a single network with no closed loops.\n\n
+Nước chảy từ ô nguồn ở giữa theo các ống đã nối khớp, nên ống có nước là phần đã liền với nguồn. |Water flows from the source in the middle through connected pipes, so wet pipes are already joined to the source.
+Mẹo: bắt đầu từ mép và góc, nơi nhiều hướng bị loại ngay.|Tip: start at the edges and corners, where many directions are ruled out at once.
+Chạm một ô để xoay. Ô có ống màu là đã nối tới nguồn nước.|Tap a cell to rotate it. Colored pipes are connected to the water source.
+Chào mừng tới Plumb|Welcome to Plumb
+Mục tiêu: xoay các đoạn ống để tất cả nối thành một mạng liền.|Goal: rotate the pipes so they all join into one network.
+Luật nối|Connection rules
+Mọi đầu ống phải khớp với ô bên cạnh, không chĩa ra mép lưới, và mạng không được có vòng kín.|Every pipe end must meet its neighbor, none may point off the grid, and the network can't have closed loops.
+Chạm một ô để xoay 90°. Ống có màu là ống đã có nước chảy tới từ nguồn ở giữa.|Tap a cell to rotate it 90°. Colored pipes already carry water from the source in the middle.
+Ở mỗi bước, các ô tô đậm là ô bạn cần xoay cho đúng hướng.|At each step, the highlighted cells are the ones to rotate into place.
+chạm để xoay cho đúng hướng|tap to rotate into place
+Lưới 5×5, chỉ cần khớp mép và ô bên cạnh|5×5 grid, edges and neighbors are enough
+Lưới 6×6, cần tránh nối hai đầu cụt|6×6 grid, needs the dead-end rule
+Lưới 7×7, cần tránh vòng kín và cụm bị cô lập|7×7 grid, needs the loop and stranded-group rules
+không có cầu|no bridge
+{0} cầu|{0} bridge(s)
+Vừa khít chỗ|Exact fit
+Có đảo chỉ còn vừa đủ chỗ cho số cầu đang thiếu: mỗi hướng còn nối được đều phải xây tối đa |An island has exactly enough room left for the bridges it still needs: every direction it can still use must be built to the max
+(tối đa 2 cầu mỗi hướng, và không vượt số cầu đảo bên kia còn thiếu). Các cầu hiện mờ là cầu cần xây.|(at most 2 per direction, and no more than the other island still needs). The highlighted bridges follow from that.
+Ít nhất một cầu|At least one bridge
+Dù các hướng khác xây tối đa, đảo vẫn thiếu cầu nếu bỏ trống hướng có cầu hiện mờ. |Even with every other direction built to the max, the island would still be short if the highlighted direction stayed empty.
+Vậy hướng đó chắc chắn có ít nhất số cầu như gợi ý.|So that direction has at least the bridges shown.
+Không tạo nhóm tách rời|No isolated groups
+Nếu xây đủ cầu ở một số hướng, vài đảo sẽ đủ số mà thành một nhóm tách khỏi phần còn lại. |Building some directions to the max would leave a few islands complete but cut off from the rest.
+Loại khả năng đó đi thì suy ra được các cầu hiện mờ.|Ruling that out gives the highlighted bridges.
+Thử từng số cầu có thể ở một hướng: số nào dẫn tới mâu thuẫn (đảo thừa hoặc thiếu cầu, cầu cắt nhau, |Try each possible bridge count in one direction: any that leads to a contradiction (an island with too many or too few bridges, crossing bridges,
+hay các đảo bị chia thành nhiều nhóm) thì loại. Từ đó suy ra các cầu hiện mờ.|or islands split into separate groups) is ruled out. That gives the highlighted bridges.
+Nối các đảo bằng cầu ngang hoặc dọc: số trên đảo là số cầu nối vào nó, và mọi đảo phải liền thành một nhóm.|Connect the islands with horizontal or vertical bridges: each number is how many bridges touch that island, and all islands must form one group.
+1. Cầu chạy thẳng ngang hoặc dọc giữa hai đảo, không đi qua đảo khác.\n|1. Bridges run straight, horizontally or vertically, between two islands without passing over another island.\n
+2. Giữa hai đảo có tối đa 2 cầu.\n|2. Two islands can share at most 2 bridges.\n
+3. Cầu không được cắt nhau.\n|3. Bridges can't cross.\n
+4. Số trên đảo bằng tổng số cầu nối vào đảo đó.\n|4. Each island's number equals the bridges touching it.\n
+5. Mọi đảo phải nối liền thành một nhóm.\n\n|5. All islands must be connected into one group.\n\n
+Mẹo: đảo số 8 ở giữa hay số 4 ở góc luôn cần cầu đôi ở mọi hướng.|Tip: an 8 in the middle or a 4 in a corner always needs double bridges in every direction.
+Chạm vào khoảng giữa hai đảo, hoặc kéo từ đảo này sang đảo kia, để thêm cầu.|Tap the gap between two islands, or drag from one island to another, to add a bridge.
+Chào mừng tới Isles|Welcome to Isles
+Mục tiêu: nối các đảo bằng cầu để mọi đảo liền thành một nhóm.|Goal: connect the islands with bridges so they all form one group.
+Số trên đảo là tổng số cầu nối vào nó. Giữa hai đảo có tối đa 2 cầu, và cầu không được cắt nhau.|Each number is how many bridges touch that island. Two islands share at most 2 bridges, and bridges can't cross.
+Chạm vào khoảng giữa hai đảo để thêm cầu: 1 cầu, 2 cầu, rồi bỏ cầu. Kéo từ đảo này sang đảo kia cũng được.|Tap the gap between two islands to add bridges: 1, then 2, then none. Dragging from one island to another works too.
+Ở mỗi bước, các đường tô đậm là nơi bạn cần xây cầu.|At each step, the highlighted gaps are where to build.
+xây 2 cầu (chạm 2 lần)|build 2 bridges (tap twice)
+xây 1 cầu (chạm 1 lần)|build 1 bridge (tap once)
+Lưới 6×6, chủ yếu cần vừa khít chỗ|6×6 grid, mostly exact fits
+Lưới 7×7, cần ít nhất một cầu|7×7 grid, needs at-least-one reasoning
+Lưới 8×8, cần tránh nhóm tách rời|8×8 grid, needs the isolated-group rule
+{0} ô phải tô và {1} ô chắc chắn trống|{0} cell(s) must be shaded and {1} must stay empty
+{0} ô phải tô|{0} cell(s) must be shaded
+{0} ô chắc chắn trống (đánh X)|{0} cell(s) must stay empty (mark X)
+Phần chung trong vùng|Shared cells in a region
+Thử mọi cách đặt một khối 4 ô vào vùng tô nhạt (khớp các ô đã biết): |Try every way to fit a 4-cell piece in the lightly highlighted region (matching the cells you know):
+Không 2×2, không trùng hình|No 2×2, no matching shapes
+Bỏ các cách đặt tạo ô vuông 2×2 tô kín, hoặc đặt khối sát một khối cùng hình ở vùng bên cạnh: |Drop placements that make a shaded 2×2 square or touch a piece of the same shape in a neighboring region:
+Phải liền một khối|Must stay connected
+Bỏ các cách đặt khiến các ô tô không còn đường nối liền với nhau: |Drop placements that would leave the shaded cells with no way to join up:
+Thử lần lượt từng cách đặt; cách nào dẫn tới mâu thuẫn (vùng không còn chỗ, ô 2×2, khối cùng hình sát nhau, hay các ô tô bị tách rời) thì bỏ. Với các cách còn lại: |Try each placement in turn; drop any that leads to a contradiction (a region with no room, a 2×2 square, matching shapes touching, or shaded cells cut apart). With the ones left:
+Tô một khối 4 ô trong mỗi vùng: các khối nối liền nhau, không có ô 2×2 tô kín, hai khối cùng hình không sát nhau.|Shade one 4-cell piece in each region: the pieces join up, no 2×2 square is fully shaded, and matching shapes never touch.
+1. Mỗi vùng tô đúng một khối 4 ô liền nhau: hình L, I, T hoặc S (xoay, lật vẫn tính cùng hình).\n|1. Each region gets exactly one connected 4-cell piece: an L, I, T or S (rotations and mirror images count as the same shape).\n
+2. Mọi ô tô trên lưới nối liền thành một khối.\n|2. All shaded cells form one connected area.\n
+3. Không có ô vuông 2×2 nào tô kín.\n|3. No 2×2 square is fully shaded.\n
+4. Hai khối cùng hình không được nằm sát cạnh nhau (ở hai vùng kề nhau).\n\n|4. Two pieces of the same shape can't touch along an edge (across neighboring regions).\n\n
+Khối đủ 4 ô và đúng hình sẽ đổi sang màu của hình đó, giúp nhận ra hai khối cùng hình.|A complete, valid piece takes its shape's color, so matching shapes are easy to spot.
+Chạm: tô, rồi X, rồi trống. Giữ và kéo để tô nhiều ô.|Tap: shade, then X, then empty. Hold and drag to shade many cells.
+Chào mừng tới Tetra|Welcome to Tetra
+Mục tiêu: trong mỗi vùng màu, tô một khối 4 ô liền nhau.|Goal: in each colored region, shade one connected 4-cell piece.
+Bốn hình khối|Four shapes
+Khối có thể là hình L, I, T hoặc S. Khối vuông 2×2 không được dùng, và không chỗ nào trên lưới được có ô 2×2 tô kín.|A piece can be an L, I, T or S. The 2×2 square piece isn't allowed, and no 2×2 area anywhere may be fully shaded.
+Nối liền và khác hình|Connected and different
+Mọi ô tô phải nối liền thành một khối lớn. Hai khối cùng hình ở hai vùng kề nhau không được chạm cạnh.|All shaded cells must join into one area. Two pieces of the same shape in neighboring regions can't share an edge.
+Lưới 5×5|5×5 grid
+Lưới 7×7|7×7 grid
+Lưới 7×7, cần luật 2×2, khác hình và liền khối|7×7 grid, needs the 2×2, shape and connection rules
+số {0}|a {0}
+Ô chỉ còn một số|Only one number fits
+Hàng, cột và khối 3×3 của ô tô đậm đã có mọi số trừ {0}, nên ô đó là {0}.|The highlighted cell's row, column and 3×3 box already hold every number except {0}, so it is {0}.
+Chỉ một chỗ cho số|Only one place for a number
+Trong {0} được tô nhạt, số {1} chỉ còn đặt được ở ô tô đậm.|In the lightly highlighted {0}, the number {1} fits only in the highlighted cell.
+Loại trừ theo cặp và khối|Pairs and box elimination
+Khi một số trong khối chỉ còn nằm trên một hàng (hoặc cột), hàng đó ngoài khối không thể có số ấy; |When a number inside a box is confined to one row (or column), that row can't have it outside the box;
+khi hai ô cùng nhóm chỉ còn đúng hai số giống nhau, các ô khác trong nhóm không có hai số đó. Loại trừ như vậy thì ô tô đậm chỉ còn số {0}.|when two cells in a group share the same two possible numbers, no other cell in the group can take them. After those eliminations, the highlighted cell can only be {0}.
+Ô tô đậm chỉ có thể là {0} hoặc {1}. Thử {0} thì điền tiếp các ô chắc chắn sẽ gặp mâu thuẫn, nên ô đó là {1}.|The highlighted cell can only be {0} or {1}. Trying {0} and filling in the forced cells leads to a contradiction, so it is {1}.
+khối {0}|box {0}
+Điền số 1 tới 9 để mỗi hàng, mỗi cột và mỗi khối 3×3 có đủ chín số, không lặp lại.|Fill in 1 to 9 so every row, column and 3×3 box holds all nine numbers with no repeats.
+1. Mỗi hàng có đủ các số từ 1 tới 9, không lặp lại.\n|1. Each row holds 1 to 9 with no repeats.\n
+2. Mỗi cột có đủ các số từ 1 tới 9, không lặp lại.\n|2. Each column holds 1 to 9 with no repeats.\n
+3. Mỗi khối 3×3 viền đậm có đủ các số từ 1 tới 9, không lặp lại.\n\n|3. Each bold 3×3 box holds 1 to 9 with no repeats.\n\n
+Mẹo: tìm ô mà hàng, cột và khối của nó đã có tám số khác nhau.|Tip: look for a cell whose row, column and box already hold eight different numbers.
+Chạm một ô rồi chạm số ở dưới để điền. Chạm lại số đó hoặc nút X để xóa.|Tap a cell, then a number below to fill it. Tap the same number again or X to erase.
+Chào mừng tới Sudoku|Welcome to Sudoku
+Mục tiêu: điền số 1 tới 9 vào các ô trống.|Goal: fill the empty cells with the numbers 1 to 9.
+Luật|Rules
+Mỗi hàng, mỗi cột và mỗi khối 3×3 viền đậm phải có đủ chín số, không số nào lặp lại.|Every row, column and bold 3×3 box must hold all nine numbers, none repeated.
+Chạm một ô trống để chọn, rồi chạm số ở hàng phím bên dưới. Chạm lại số đó hoặc nút X để xóa.|Tap an empty cell to select it, then tap a number in the row of keys below. Tap the same number again or X to erase.
+Ở mỗi bước, ô tô đậm là ô bạn cần điền.|At each step, the highlighted cell is the one to fill.
+chọn ô rồi chạm số {0}|select the cell and tap {0}
+Khởi động|Warm-up
+Chỉ cần tìm ô còn một số|Just find cells with one number left
+Vừa sức|Steady
+Cần tìm chỗ duy nhất cho một số|Needs the only-place rule
+Cần loại trừ theo cặp, theo khối và thử|Needs pair and box elimination, and trial
+Không kịp nữa|Out of moves
+Từ bảng hiện tại không còn cách đưa cả bảng về một màu trong {0} lượt còn lại. Hãy hoàn tác vài lượt hoặc xóa hết để làm lại.|From here the board can't be made one color in the {0} move(s) left. Undo a few moves or clear the board to start over.
+Lượt đi tiếp theo|Next move
+Đổi mảng tô đậm sang màu {0}: nó nhập với các mảng cùng màu bên cạnh, |Turn the highlighted patch to color {0}: it merges with the neighboring patches of that color,
+và từ đó vẫn đưa được cả bảng về một màu trong {0} lượt (còn {1} lượt).|and from there the board can still become one color in {0} move(s) ({1} left).
+màu ban đầu|original color
+màu {0}|color {0}
+Tô loang các mảng màu để cả bảng chỉ còn một màu, trong số lượt cho phép.|Flood the color patches until the whole board is one color, within the allowed moves.
+1. Chọn một màu ở hàng dưới, rồi chạm một mảng: cả mảng đổi sang màu đó.\n|1. Pick a color below, then tap a patch: the whole patch turns that color.\n
+2. Mảng vừa tô nhập với các mảng cùng màu bên cạnh thành một mảng lớn hơn.\n|2. The painted patch merges with neighboring patches of the same color.\n
+3. Đưa cả bảng về một màu trong số lượt cho phép.\n\n|3. Make the whole board one color within the allowed moves.\n\n
+Mẹo: tô các mảng ở giữa, nơi chạm nhiều mảng khác nhất; và để dành màu xuất hiện ít nhất cho lượt cuối.|Tip: paint central patches that touch the most others, and save the rarest color for last.
+Chọn màu ở hàng dưới, rồi chạm một mảng để tô.|Pick a color below, then tap a patch to paint it.
+Chào mừng tới Tint|Welcome to Tint
+Mục tiêu: đưa cả bảng về một màu duy nhất.|Goal: make the whole board a single color.
+Tô loang|Flood fill
+Chọn một màu rồi chạm một mảng: cả mảng đổi màu và nhập với các mảng cùng màu bên cạnh.|Pick a color and tap a patch: the whole patch changes color and merges with same-colored neighbors.
+Số lượt|Moves
+Mỗi đề có số lượt cho phép, hiện ở góc dưới. Hết lượt mà chưa xong thì hoàn tác hoặc xóa hết để làm lại.|Each puzzle allows a set number of moves, shown at the bottom. If you run out, undo or clear the board and try again.
+Ở mỗi bước, mảng tô đậm là mảng cần tô, và màu cần chọn được ghi trong lời gợi ý.|At each step, the highlighted patch is the one to paint, and the hint names the color to pick.
+chọn màu ghi trong gợi ý rồi chạm mảng tô đậm|pick the color from the hint and tap the highlighted patch
+Lưới 5×5, 3 màu, giải trong 2-3 lượt|5×5 grid, 3 colors, 2-3 moves
+Lưới 6×6, 3 màu, giải trong 3 lượt|6×6 grid, 3 colors, 3 moves
+Lưới 7×7, 4 màu, giải trong 4 lượt|7×7 grid, 4 colors, 4 moves
+Lưới 8×8, 4 màu, giải trong 4-5 lượt|8×8 grid, 4 colors, 4-5 moves
+Lượt {0}/{1}|Moves {0}/{1}
+chưa đi qua|not visited
+bước {0}|step {0}
+Chỉ một lối đi|Only one way on
+Từ đầu đường chỉ còn một ô đi tiếp được mà không sai thứ tự số; đi tiếp như vậy tới các ô tô đậm.|From the end of the path only one cell can come next without breaking the number order; follow it through the highlighted cells.
+Tránh ngõ cụt|Avoid dead ends
+Rẽ hướng khác sẽ bỏ lại một ô không còn lối vào (ngõ cụt) hoặc chia phần còn lại thành hai mảnh không đi hết được. Vậy đường phải đi qua ô tô đậm.|Turning any other way would strand a cell with no way in (a dead end) or split the rest into two parts that can't both be covered. So the path must go through the highlighted cell.
+Thử từng hướng đi tiếp: chỉ hướng tô đậm còn đi được qua mọi ô và gặp các số đúng thứ tự.|Try each way forward: only the highlighted direction can still cover every cell and meet the numbers in order.
+Vẽ một đường đi qua mọi ô đúng một lần, nối các số theo thứ tự từ 1 tới số lớn nhất.|Draw one path through every cell exactly once, linking the numbers in order from 1 to the highest.
+1. Đường bắt đầu ở số 1 và kết thúc ở số lớn nhất.\n|1. The path starts at 1 and ends at the highest number.\n
+2. Đường đi qua các số theo đúng thứ tự tăng dần.\n|2. It passes the numbers in increasing order.\n
+3. Đường đi ngang hoặc dọc, qua mọi ô đúng một lần.\n\n|3. It moves horizontally or vertically and visits every cell exactly once.\n\n
+Mẹo: ô ở góc hoặc ô chỉ còn hai ô kề chưa đi thì đường buộc phải vào bằng một ô và ra bằng ô kia.|Tip: a corner cell, or any cell with only two unvisited neighbors, must be entered through one and left through the other.
+Kéo từ đầu đường để vẽ tiếp, kéo lùi để xóa. Chạm một ô đã đi để cắt đường tới đó.|Drag from the end of the path to extend it, drag back to erase. Tap a visited cell to cut the path back to it.
+Chào mừng tới Trail|Welcome to Trail
+Mục tiêu: vẽ một đường đi qua mọi ô, nối các số theo thứ tự.|Goal: draw a path through every cell, linking the numbers in order.
+Đường bắt đầu ở số 1, gặp các số theo thứ tự tăng dần, kết thúc ở số lớn nhất, và đi qua mọi ô đúng một lần.|The path starts at 1, meets the numbers in increasing order, ends at the highest, and visits every cell exactly once.
+Kéo từ đầu đường sang các ô kề để vẽ. Kéo lùi để xóa ô cuối, chạm một ô đã đi để cắt đường tới đó.|Drag from the end of the path into neighboring cells to draw. Drag back to erase the last cell, or tap a visited cell to cut back to it.
+Ở mỗi bước, các ô tô đậm là đoạn đường bạn cần vẽ tiếp.|At each step, the highlighted cells are the stretch to draw next.
+kéo đường đi tiếp qua ô tô đậm|drag the path on through the highlighted cells
+Lưới 5×5, nhiều số dẫn đường|5×5 grid, many guiding numbers
+Lưới 7×7, ít số hơn|7×7 grid, fewer numbers
+Lưới 7×7, rất ít số|7×7 grid, very few numbers
+Mũi tên thoáng đường|A clear arrow
+Phía trước đầu mũi tên tô đậm không còn mũi tên nào chắn, nên rút được ngay. |Nothing blocks the path ahead of the highlighted arrow, so it can slide out now.
+Rút nó trước sẽ mở đường cho nhiều mũi tên khác nhất.|Taking it first frees the most other arrows.
+đã rút|removed
+còn trên bảng|still on the board
+Rút hết các mũi tên khỏi bảng: mũi tên chỉ trượt ra được khi phía trước đầu nó không còn mũi tên nào chắn.|Clear every arrow off the board: an arrow can only slide out when nothing blocks the way ahead of its head.
+1. Chạm một mũi tên để nó trượt ra khỏi bảng theo hướng đầu mũi tên.\n|1. Tap an arrow to slide it off the board in the direction it points.\n
+2. Mũi tên chỉ trượt được khi đường thẳng phía trước đầu nó tới mép bảng không còn mũi tên nào.\n|2. It can only slide when the straight line ahead of its head, up to the edge, holds no other arrow.\n
+3. Rút hết mọi mũi tên là thắng.\n\n|3. Clear every arrow to win.\n\n
+Mẹo: tìm mũi tên chắn đường nhiều mũi tên khác nhất mà đang thoáng, rút nó trước.|Tip: find a clear arrow that blocks the most others and take it first.
+Chạm một mũi tên để rút. Mũi tên bị chặn sẽ rung lên.|Tap an arrow to slide it out. A blocked arrow just shakes.
+Chào mừng tới Slide|Welcome to Slide
+Mục tiêu: rút hết các mũi tên khỏi bảng.|Goal: clear every arrow off the board.
+Mũi tên trượt theo hướng đầu nó. Chỉ rút được khi đường phía trước đầu tới mép bảng không còn mũi tên nào chắn.|An arrow slides the way its head points. It can only leave when nothing blocks the way ahead of its head up to the edge.
+Chạm vào bất kỳ chỗ nào trên mũi tên để rút. Mũi tên bị chặn sẽ rung lên.|Tap anywhere on an arrow to slide it out. A blocked arrow just shakes.
+Ở mỗi bước, đường tô đậm là phía trước của mũi tên đã thoáng.|At each step, the highlighted path is the clear way ahead of an arrow.
+chạm vào mũi tên thoáng đường|tap the clear arrow
+Lưới 5×5, mũi tên ngắn|5×5 grid, short arrows
+Lưới 7×7, mũi tên dài và gấp khúc|7×7 grid, long bent arrows
+Lưới 8×8, mũi tên dài và gấp khúc|8×8 grid, long bent arrows
+Một bộ ba|A trio
+Ba thẻ tô đậm giống nhau ở {0} thuộc tính và khác hết nhau ở {1} thuộc tính còn lại, nên là một bộ ba.|The three highlighted cards match on {0} attribute(s) and all differ on the other {1}, so they form a trio.
+đang chọn|selected
+chưa chọn|not selected
+Tìm các bộ ba thẻ mà mỗi thuộc tính (số lượng, màu, hình, độ đậm) đều giống hết hoặc khác hết.|Find trios of cards where every attribute (count, color, shape, shade) is all the same or all different.
+1. Mỗi thẻ có 4 thuộc tính: số lượng (1-3), màu, hình và độ đậm.\n|1. Each card has 4 attributes: count (1-3), color, shape and shade.\n
+2. Ba thẻ là một bộ ba khi với từng thuộc tính, cả ba giống nhau hoặc cả ba khác nhau.\n|2. Three cards form a trio when, for each attribute, they are all the same or all different.\n
+3. Chạm ba thẻ để chọn. Tìm đủ số bộ ba có trên bàn là thắng.\n\n|3. Tap three cards to select them. Find every trio on the table to win.\n\n
+Mẹo: chọn hai thẻ bất kỳ thì thẻ thứ ba của bộ ba được xác định duy nhất; hãy tìm xem nó có trên bàn không.|Tip: any two cards fix exactly one third card that completes a trio; check whether it is on the table.
+Chạm ba thẻ để chọn một bộ ba. Chạm lại thẻ đang chọn để bỏ chọn.|Tap three cards to pick a trio. Tap a selected card again to deselect it.
+Chào mừng tới Trio|Welcome to Trio
+Mục tiêu: tìm đủ các bộ ba thẻ có trên bàn.|Goal: find every trio of cards on the table.
+Bộ ba là gì|What is a trio
+Ba thẻ là một bộ ba khi với từng thuộc tính (số lượng, màu, hình, độ đậm), cả ba giống nhau hoặc cả ba khác nhau.|Three cards form a trio when, for each attribute (count, color, shape, shade), they are all the same or all different.
+Chạm ba thẻ để chọn. Đúng bộ ba thì được ghi nhận; sai thì các thẻ được bỏ chọn.|Tap three cards to select them. A real trio is recorded; otherwise the cards are deselected.
+Ở mỗi bước, ba thẻ tô đậm là một bộ ba bạn cần chọn.|At each step, the three highlighted cards are a trio to pick.
+chạm ba thẻ tô đậm|tap the three highlighted cards
+9 thẻ, 3 thuộc tính, tìm 2 bộ ba|9 cards, 3 attributes, find 2 trios
+12 thẻ, tìm 3 bộ ba|12 cards, find 3 trios
+12 thẻ, tìm 4 bộ ba|12 cards, find 4 trios
+15 thẻ, tìm 5 bộ ba|15 cards, find 5 trios
+Đã tìm {0}/{1} bộ ba|Found {0}/{1} trios
+Nhớ lại|Remember
+Hình cần tìm tiếp theo là hình thứ {0} của dãy; thẻ tô đậm úp hình đó.|The next shape to find is number {0} in the sequence; the highlighted card hides it.
+đang úp|face down
+đã tìm ở bước {0}|found at step {0}
+Ghi nhớ các hình trước khi thẻ úp lại, rồi chạm đúng các thẻ theo dãy hình cần tìm.|Memorize the shapes before the cards flip over, then tap the cards that match the sequence.
+1. Lúc bắt đầu, mọi thẻ lật lên vài giây để bạn ghi nhớ, rồi úp lại.\n|1. At the start, every card is shown for a few seconds, then flipped face down.\n
+2. Dãy hình cần tìm hiện ở dưới bảng. Chạm thẻ có hình đúng theo thứ tự của dãy.\n|2. The sequence to find is shown below the board. Tap cards with the right shapes in order.\n
+3. Chạm sai thì thẻ chỉ lật thoáng rồi úp lại. Tìm đủ dãy là thắng.\n\n|3. A wrong card just flashes and flips back. Complete the sequence to win.\n\n
+Mẹo: nhớ theo hàng, gắn mỗi hình với vị trí của nó (\"sao ở góc trên trái\").|Tip: remember row by row, tying each shape to its spot (\"star in the top left\").
+Ghi nhớ các hình, rồi chạm thẻ theo dãy hình ở dưới.|Memorize the shapes, then tap cards following the sequence below.
+Chào mừng tới Recall|Welcome to Recall
+Mục tiêu: nhớ vị trí các hình, rồi tìm lại chúng theo thứ tự.|Goal: remember where the shapes are, then find them again in order.
+Ghi nhớ|Memorize
+Lúc bắt đầu, mọi thẻ lật lên vài giây rồi úp lại. Hãy nhớ hình nào nằm ở đâu.|At the start, every card is shown for a few seconds, then flipped. Remember which shape sits where.
+Tìm theo dãy|Find the sequence
+Dãy hình cần tìm hiện ở dưới bảng. Chạm thẻ có hình đúng thứ tự; hình đã tìm được đánh dấu.|The sequence is shown below the board. Tap cards with the shapes in order; found shapes are marked.
+Ở mỗi bước, thẻ tô đậm là thẻ có hình cần tìm tiếp theo.|At each step, the highlighted card holds the next shape to find.
+chạm thẻ tô đậm|tap the highlighted card
+9 thẻ, 3 loại hình, tìm 3 hình|9 cards, 3 shapes, find 3
+12 thẻ, 4 loại hình, tìm 4 hình|12 cards, 4 shapes, find 4
+16 thẻ, 5 loại hình, tìm 5 hình|16 cards, 5 shapes, find 5
+20 thẻ, 6 loại hình, tìm 6 hình|20 cards, 6 shapes, find 6
+Ghi nhớ các hình: còn {0} giây|Memorize the shapes: {0} s left
+Đã tìm {0}/{1}|Found {0}/{1}
+Khay sắp kẹt|Tray about to jam
+Từ đây không còn cách dọn sạch bảng mà khay không bị đầy. Hãy hoàn tác vài lượt.|From here there is no way to clear the board without filling the tray. Undo a few moves.
+Ô nên lấy tiếp|Tile to take next
+Ô tô đậm cùng hình với {0} ô đang trong khay, lấy nó để tiến tới bộ ba.|The highlighted tile matches {0} tile(s) in the tray; take it to work toward a triple.
+Ô tô đậm đang không bị che, và lấy nó vẫn còn đường dọn sạch bảng mà khay không đầy.|The highlighted tile is uncovered, and taking it still leaves a way to clear the board without filling the tray.
+trên bảng|on the board
+đã ghép|matched
+trong khay|in the tray
+Lấy các ô không bị che vào khay; ba ô cùng hình thì biến mất. Dọn sạch bảng trước khi khay đầy.|Move uncovered tiles to the tray; three of a kind vanish. Clear the board before the tray fills up.
+1. Chỉ lấy được ô không bị ô lớp trên che.\n|1. You can only take tiles not covered by a tile above.\n
+2. Ô lấy ra vào khay 7 chỗ; đủ ba ô cùng hình thì cả ba biến mất.\n|2. Taken tiles go into a 7-slot tray; three of a kind vanish together.\n
+3. Dọn sạch bảng là thắng; khay đầy thì phải hoàn tác.\n\n|3. Clear the board to win; if the tray fills up, undo.\n\n
+Mẹo: ưu tiên lấy ô cùng hình với ô đang trong khay, và mở các ô đang che nhiều ô khác.|Tip: prefer tiles that match ones in the tray, and uncover tiles that hide many others.
+Chạm ô không bị che để đưa vào khay. Ba ô cùng hình sẽ biến mất.|Tap an uncovered tile to move it to the tray. Three of a kind vanish.
+Chào mừng tới Stack|Welcome to Stack
+Mục tiêu: dọn sạch các ô xếp chồng trên bảng.|Goal: clear the stacked tiles off the board.
+Khay bảy chỗ|The seven-slot tray
+Ô bạn chạm vào khay ở dưới. Đủ ba ô cùng hình thì biến mất; khay đầy bảy ô là kẹt.|Tapped tiles go to the tray below. Three of a kind vanish; a tray with seven tiles is stuck.
+Ô bị che|Covered tiles
+Ô nằm dưới (tối hơn) chưa lấy được, phải lấy các ô đang che nó trước.|A lower (darker) tile can't be taken until the tiles covering it are gone.
+Ở mỗi bước, ô tô đậm là ô nên lấy tiếp.|At each step, the highlighted tile is the one to take next.
+chạm ô tô đậm|tap the highlighted tile
+{0} · {1} · đề {2}/{3}|{0} · {1} · puzzle {2}/{3}
+Đã giải {0}/{1} đề của ngày {2}|Solved {0}/{1} puzzles for {2}
+Đề {0} tiếp theo|Next: puzzle {0}
+Đề {0}|#{0}
+Đã giải {0}/{1} đề · đề {2} đang dở|Solved {0}/{1} · puzzle {2} in progress
+Đã giải {0}/{1} đề · tiếp theo: đề {2}|Solved {0}/{1} · next: puzzle {2}
+Chơi đề {0}|Play puzzle {0}
+Đã giải hết {0} đề · đề 1 trong {1}|All {0} solved · puzzle 1 in {1}
+Còn {0} đề nữa trong ngày.|{0} more to go today.
+Đua|Race
+Bất khả|Impossible
+Khổng lồ|Big
+Giải liên tiếp nhiều đề nhỏ. Mỗi đề xong được cộng thêm giờ; hết giờ được cứu một lần (+20 giây).|Solve small puzzles back to back. Each solve adds time; when time runs out you get one rescue (+20 seconds).
+Đề khó nhất hôm nay, ở bậc cao nhất. Không gợi ý, không giới hạn thời gian.|Today's hardest puzzle at the top tier. No hints, no time limit.
+Một đề lưới rất lớn, đổi mỗi ngày. Không gợi ý, không giới hạn thời gian.|One very large grid, new every day. No hints, no time limit.
+{0} · chưa chơi|{0} · not played
+{0} · thua {1} lần|{0} · lost {1} times
+{0} đề · +{1:0}s/đề|{0} puzzles · +{1:0}s each
+ · khó nhất| · hardest
+{0} · {1} · {2} đề liên tiếp|{0} · {1} · {2} in a row
+Còn dư {0:0} giây|{0:0} seconds to spare
+Đã giải {0}/{1} đề|Solved {0}/{1}
+{0}×{1}|{0}×{1}
+{0}×{1} · {2}|{0}×{1} · {2}
+{0}×{1} · {2} mạng|{0}×{1} · {2} lives
+{0}×{1} · khó nhất|{0}×{1} · hardest
+Bài có giờ, ba lần sai, chạy đua, bài khó nhất, bài khổng lồ|Timed, three strikes, race, hardest, giant
+Nhập môn|Intro
+Sudoku nhập môn|Sudoku Basics
+Làm quen cách điền: mỗi ô chỉ còn một số.|Get the feel: each cell has only one number left.
+Phố cổ|Old Quarter
+Dạo qua những con phố: tìm chỗ duy nhất cho từng số.|Stroll the streets: find the only place for each number.
+Đỉnh núi|Summit
+Leo lên đỉnh: loại trừ theo cặp, theo khối và thử.|Climb to the top: pairs, box lines and trial.
+Duo nhập môn|Duo Basics
+Luật cơ bản: không quá hai ô liền nhau cùng loại.|The basics: never more than two alike in a row.
+Vườn ươm|Nursery
+Những luống đất đều tăm tắp, độ khó vừa phải.|Neat garden rows at medium difficulty.
+Thủy triều|Tides
+Lưới lớn, cần nhìn trước nhiều bước.|Bigger grids that need planning ahead.
+Stars nhập môn|Stars Basics
+Các kỹ thuật đầu tiên: hàng, cột, vùng màu.|First techniques: rows, columns, colour regions.
+Đèn lồng|Lanterns
+Một đêm hội đèn lồng với các đề độ khó vừa.|A lantern festival of medium puzzles.
+Chòm sao|Constellations
+Bản đồ bầu trời: những đề khó nhất của Stars.|A sky map: the hardest Stars puzzles.
+{0} · màn {1}/{2}|{0} · level {1}/{2}
+Gói {0}: xong {1}/{2} màn|{0}: {1}/{2} levels done
+Xong gói {0}!|{0} complete!
+Về gói đề|Back to packs
+Gói đề  ›|Level packs  ›
+Bộ đề Sudoku, Duo, Stars từ nhập môn tới khó|Sudoku, Duo and Stars sets from basics to hard
+Gói đề|Level packs
+{0} · {1} màn|{0} · {1} levels
+{0} gói · đã xong {1}/{2} màn|{0} packs · {1}/{2} levels done
+Đã xong cả {0} màn|All {0} levels done
+Đã xong {0}/{1} màn|{0}/{1} levels done
+Chơi lại màn cuối|Replay last level
+Đảo phiêu lưu|Island Adventure
+Hoạt hình biển đảo, nét viền đen, hình vẽ riêng cho từng trò|Cartoon islands with bold outlines and art for every game
+Chạm 1 lần: X, 2 lần: sao, 3 lần: xóa. Giữ và kéo để đánh X nhiều ô.|Tap once for X, twice for a star, three times to clear. Hold and drag to mark many X.
+Chạm 1 lần: Chấm, 2 lần: Vòng, 3 lần: xóa. Ô in đậm là đề cho sẵn.|Tap once for Dot, twice for Ring, three times to clear. Bold cells are given.
+Chạm 1 lần: tô, 2 lần: X, 3 lần: xóa. Giữ và kéo để tô nhiều ô.|Tap once to fill, twice for X, three times to clear. Hold and drag to fill many cells.
+Tranh|Pictures
+Thành tựu {0}/{1}|Awards {0}/{1}
+Chuỗi {0}|Streak {0}
+Đề hôm nay · giải hết {0} trò để giữ chuỗi|Today · solve all {0} games to keep the streak
+Xong {0}/{0} đề|{0}/{0} done
+Đã xong|Done
+Chơi lại ›|Replay ›
+Chơi tiếp ›|Continue ›
+Đang dở · |In progress · 
+Xong {0}/{1} đề|{0}/{1} done
+Đề {0} ›|Puzzle {0} ›
+Lưới {0}×{1}|{0}×{1} grid
+Chơi ›|Play ›
+Đề ngày {0}|Puzzles of {0}
+Đang làm dở · |Working on it · 
+Hãy {0} ở ô bàn tay đang chỉ.|Please {0} on the cell the hand points to.
+Bấm Áp dụng, các ô tô đậm sẽ được điền giúp bạn.|Tap Apply and the highlighted cells are filled in for you.
+Đã xong hôm nay|Done for today
+Đã giải {0} đề|{0} solved
+{0}/{0}|{0}/{0}
+Đề {0}/{1}|Puzzle {0}/{1}
+1 đề|1 puzzle
+Đã giải {0}/{1}|Solved {0}/{1}
+Mèo|Cats
+Nền kem, nhấn đỏ san hô, các bạn mèo|Cream, coral accent, cats
+Bạn rừng|Forest Friends
+Nền xanh lá, nhấn cam, thú rừng|Green, orange accent, forest animals
+Bạn biển|Ocean Pals
+Nền xanh ngọc, nhấn hồng, thú biển|Aqua, pink accent, sea animals
+Xong hôm nay|Done today
+{0}/{1} đề|{0}/{1}
+{0} màn ›|{0} levels ›
+Bàn 4×4, 2 lớp, 5 loại hình|4×4 board, 2 layers, 5 tile kinds
+Bàn 4×5, 3 lớp, 6 loại hình|4×5 board, 3 layers, 6 tile kinds
+Bàn 5×5, 3 lớp, 7 loại hình|5×5 board, 3 layers, 7 tile kinds
+Bàn 5×6, 3 lớp, 8 loại hình|5×6 board, 3 layers, 8 tile kinds
+Đang chuẩn bị đề hôm nay|Preparing today's puzzles
+Đang xếp bàn chơi|Setting up the board

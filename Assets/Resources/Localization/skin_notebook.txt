@@ -1,0 +1,29 @@
+# Lời theo chủ đề "Sổ tay giấy mực": câu gốc trong code|câu theo chủ đề (vẫn là tiếng Việt).
+# Câu theo chủ đề được dịch tiếp qua en.txt như mọi câu khác.
+Daily Logic|Sổ Tay Logic
+Thống kê|Sổ điểm
+Cài đặt|Hộp bút
+Luyện tập|Vở bài tập
+Thử thách|Bài kiểm tra
+Bộ sưu tập tranh|Trang tô màu
+Thành tựu|Nhãn dán
+Thành tựu mới: |Nhãn dán mới: 
+Chơi|Làm bài
+Chơi lại|Làm lại
+Thoát|Gấp vở
+Hoàn tác|Tẩy
+Xóa hết|Xóa trang
+Gợi ý|Nhắc bài
+Luật chơi|Đề bài
+Áp dụng|Ghi vào
+Hoàn hảo!|Điểm 10!
+Làm tốt lắm!|Giỏi lắm, thưởng sao!
+Xong rồi!|Nộp bài!
+Hoàn thành!|Xong bài!
+Kỷ lục mới!|Kỷ lục mới trong sổ!
+Mai lại có đề mới.|Mai lật trang mới nhé.
+Chạm: X → sao → trống. Giữ và kéo để đánh X nhiều ô.|Chạm một lần để gạch X, hai lần để vẽ sao, ba lần để tẩy. Giữ và kéo để gạch X nhiều ô.
+Chạm: Chấm → Vòng → trống. Ô in đậm là đề cho sẵn.|Chạm một lần để chấm, hai lần để khoanh vòng, ba lần để tẩy. Ô in đậm là đề cho sẵn.
+Chạm: tô → X → trống. Giữ và kéo để tô nhiều ô.|Chạm một lần để tô, hai lần để gạch X, ba lần để tẩy. Giữ và kéo để tô nhiều ô.
+
+Đang dở · |Đang làm dở · 

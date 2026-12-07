@@ -1,0 +1,6 @@
+{
+  "name": "DailyLogic",
+  "rootNamespace": "DailyLogic",
+  "references": ["VContainer"],
+  "autoReferenced": true
+}

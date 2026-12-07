@@ -1,0 +1,4 @@
+# Lời riêng của skin "Đảo phiêu lưu". Font Nunito không có mũi tên nên viết lại các câu có "→".
+Chạm: X → sao → trống. Giữ và kéo để đánh X nhiều ô.|Chạm 1 lần: X, 2 lần: sao, 3 lần: xóa. Giữ và kéo để đánh X nhiều ô.
+Chạm: Chấm → Vòng → trống. Ô in đậm là đề cho sẵn.|Chạm 1 lần: Chấm, 2 lần: Vòng, 3 lần: xóa. Ô in đậm là đề cho sẵn.
+Chạm: tô → X → trống. Giữ và kéo để tô nhiều ô.|Chạm 1 lần: tô, 2 lần: X, 3 lần: xóa. Giữ và kéo để tô nhiều ô.

@@ -1,0 +1,6 @@
+{
+  "name": "DailyLogic.Editor",
+  "rootNamespace": "DailyLogic.EditorTools",
+  "references": ["DailyLogic", "VContainer", "UnityEditor.TestRunner", "UnityEngine.TestRunner"],
+  "includePlatforms": ["Editor"]
+}
